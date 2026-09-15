@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --color-gold-primary: #C2A773;
-  --color-gold-light: #E0B278;
-  --color-gold-dark: #8E7340;
-  --color-gold-muted: #BEAB87;
-  --color-bg-light: #FAF9F7;
-  --color-bg-card: #FFFFFF;
-  --color-text-dark: #252525;
-  --color-text-muted: #7A7A7A;
-  --color-border-subtle: #EBE5D8;
-  --color-border-gold: #D6BD81;
+  --color-gold-primary: #D4AF37;
+  --color-gold-light: #F7E2B5;
+  --color-gold-dark: #A48028;
+  --color-gold-muted: #D1B474;
+  --color-bg-light: #3D0814;
+  --color-bg-card: rgba(52, 8, 18, 0.88);
+  --color-text-dark: #FFFDF9;
+  --color-text-muted: #EAD2B2;
+  --color-border-subtle: rgba(212, 175, 55, 0.25);
+  --color-border-gold: #D4AF37;
   
   --font-cinzel: "Cinzel Decorative", Georgia, serif;
   --font-cormorant: "Cormorant Garamond", Georgia, serif;
@@ -50,26 +50,26 @@ body.overflow-hidden-envelope {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF9F7;
+  background: #24040B;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6BD81;
+  background: #D4AF37;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C2A773;
+  background: #F7E2B5;
 }
 
 /* Gold foil text gradient effect */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #A46616 0%, #C2A773 35%, #E0B278 50%, #C2A773 65%, #8E7340 100%);
+  background: linear-gradient(135deg, #FBF2DE 0%, #D4AF37 35%, #F7E2B5 50%, #C29A38 65%, #F0D394 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gold-subtle {
-  color: #C2A773;
+  color: #E5C583;
 }
 
 /* Luxury Tamil Wedding Ornate Border */
@@ -139,27 +139,38 @@ body.overflow-hidden-envelope {
 
 /* Card hover micro-animations */
 .wedding-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
 }
 
 .wedding-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -12px rgba(194, 167, 115, 0.22);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.25);
+  border-color: rgba(212, 175, 55, 0.65);
 }
 
 /* Glassmorphism utility */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(194, 167, 115, 0.3);
+  background: rgba(54, 8, 18, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #FFFDF9;
 }
 
 .glass-panel-dark {
-  background: rgba(22, 18, 16, 0.8);
+  background: rgba(28, 4, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #FFFDF9;
+}
+
+.glass-panel-light {
+  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(194, 167, 115, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #2D0812;
 }
 
 /* Desktop custom cursor styles */

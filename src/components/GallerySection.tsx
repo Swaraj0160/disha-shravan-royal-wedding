@@ -76,7 +76,7 @@ export const GallerySection: React.FC = () => {
   }, [activePhotoIndex, photos.length]);
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-[#FAF9F7] relative">
+    <section className="py-20 md:py-32 px-4 bg-transparent relative">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -86,19 +86,19 @@ export const GallerySection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-14 sm:mb-20"
         >
-          <span className="font-arizonia text-3xl sm:text-4xl text-[#C2A773] block mb-2">
+          <span className="font-arizonia text-3xl sm:text-4xl text-[#F7E2B5] block mb-2">
             Cherished Moments
           </span>
-          <h2 className="font-cinzel text-3xl sm:text-5xl text-[#252525] font-semibold tracking-wide uppercase">
+          <h2 className="font-cinzel text-3xl sm:text-5xl text-[#FFFDF9] font-semibold tracking-wide uppercase drop-shadow-md">
             Wedding Glimpses
           </h2>
-          <p className="font-cormorant italic text-base sm:text-lg text-[#7A7A7A] mt-2 max-w-md mx-auto">
+          <p className="font-cormorant italic text-base sm:text-lg text-[#F0DCBA] mt-2 max-w-md mx-auto">
             An editorial glimpse into our journey of togetherness and love.
           </p>
-          <div className="flex items-center justify-center gap-3 w-32 mx-auto mt-4 opacity-50">
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
-            <span className="text-[#C2A773] text-xs">❖</span>
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
+          <div className="flex items-center justify-center gap-3 w-32 mx-auto mt-4 opacity-70">
+            <div className="h-[1px] flex-1 bg-[#D4AF37]" />
+            <span className="text-[#D4AF37] text-xs">❖</span>
+            <div className="h-[1px] flex-1 bg-[#D4AF37]" />
           </div>
         </motion.div>
 
@@ -111,7 +111,7 @@ export const GallerySection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: index * 0.12, duration: 0.8 }}
-              className={`group relative overflow-hidden rounded-xl bg-white border border-[#C2A773]/30 shadow-card cursor-pointer ${photo.className}`}
+              className={`group relative overflow-hidden rounded-2xl bg-[#25040B]/85 border border-[#D4AF37]/45 shadow-2xl cursor-pointer ${photo.className}`}
               onClick={() => setActivePhotoIndex(index)}
               data-cursor="gallery"
             >
@@ -124,21 +124,21 @@ export const GallerySection: React.FC = () => {
                 />
 
                 {/* Ambient Vignette & Caption Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-5">
-                  <span className="font-cormorant text-lg sm:text-xl text-[#FAF9F7] font-medium tracking-wide">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-5">
+                  <span className="font-cormorant text-lg sm:text-xl text-[#FFFDF9] font-medium tracking-wide">
                     {photo.caption}
                   </span>
-                  <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#E0B278] mt-1">
+                  <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#D4AF37] mt-1">
                     <Eye className="w-3.5 h-3.5" />
                     <span>View Fullscreen</span>
                   </div>
                 </div>
 
                 {/* Subtle Gold Corner Accents */}
-                <div className="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-[#C2A773]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-[#C2A773]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-[#C2A773]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b border-r border-[#C2A773]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b border-r border-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </motion.div>
           ))}

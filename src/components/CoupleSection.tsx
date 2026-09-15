@@ -7,9 +7,9 @@ export const CoupleSection: React.FC = () => {
   const { invocation, couple } = weddingConfig;
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-[#FAF9F7] relative overflow-hidden">
+    <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
       {/* Background Soft Gold Ambient Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#C2A773]/5 blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#D4AF37]/8 blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-5xl mx-auto">
         {/* Heavenly Ancestral Blessings Block */}
@@ -20,10 +20,10 @@ export const CoupleSection: React.FC = () => {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16 sm:mb-20"
         >
-          <span className="font-arizonia text-3xl sm:text-4xl text-[#C2A773] block mb-2">
+          <span className="font-arizonia text-3xl sm:text-4xl text-[#F7E2B5] block mb-2">
             {invocation.blessings.intro}
           </span>
-          <span className="font-tamil text-sm text-[#8E7340] tracking-widest uppercase block mb-4 font-semibold">
+          <span className="font-tamil text-sm text-[#D4AF37] tracking-widest uppercase block mb-4 font-semibold">
             பெரியோர்களின் ஆசியுடன்
           </span>
 
@@ -35,22 +35,22 @@ export const CoupleSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 + idx * 0.15, duration: 0.8 }}
-                className="font-cormorant text-xl sm:text-2xl md:text-3xl text-[#252525] font-semibold tracking-wide"
+                className="font-cormorant text-xl sm:text-2xl md:text-3xl text-[#FFFDF9] font-semibold tracking-wide drop-shadow-sm"
               >
                 {elder}
               </motion.p>
             ))}
           </div>
 
-          <p className="font-cormorant italic text-base sm:text-lg md:text-xl text-[#7A7A7A] mt-4 max-w-xl mx-auto leading-relaxed">
+          <p className="font-cormorant italic text-base sm:text-lg md:text-xl text-[#F0DCBA] mt-4 max-w-xl mx-auto leading-relaxed">
             {invocation.blessings.invitationNote}
           </p>
 
           {/* Decorative motif */}
-          <div className="flex items-center justify-center gap-3 w-36 mx-auto mt-6 opacity-60">
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
-            <span className="text-[#C2A773] text-xs">❦</span>
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
+          <div className="flex items-center justify-center gap-3 w-36 mx-auto mt-6 opacity-70">
+            <div className="h-[1px] flex-1 bg-[#D4AF37]" />
+            <span className="text-[#D4AF37] text-xs">❦</span>
+            <div className="h-[1px] flex-1 bg-[#D4AF37]" />
           </div>
         </motion.div>
 
@@ -62,19 +62,19 @@ export const CoupleSection: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-white/95 backdrop-blur-sm p-8 sm:p-10 rounded-2xl shadow-card border border-[#C2A773]/35 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card"
           >
-            <span className="text-xs uppercase tracking-[0.25em] text-[#8E7340] font-semibold block mb-2 font-mono">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-mono">
               The Groom • மணமகன்
             </span>
-            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#252525] font-semibold">
+            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#FFFDF9] font-semibold">
               {couple.groom.fullName}
             </h3>
-            <div className="w-14 h-[1px] bg-[#C2A773]/60 mx-auto my-3" />
-            <p className="font-garamond text-base sm:text-lg text-[#735B31] font-medium leading-relaxed">
+            <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
+            <p className="font-garamond text-base sm:text-lg text-[#F5DEB3] font-medium leading-relaxed">
               Son of
               <br />
-              <span className="font-semibold text-[#252525]">
+              <span className="font-semibold text-[#FFFDF9]">
                 {couple.groom.parents.mother} & {couple.groom.parents.father}
               </span>
             </p>
@@ -88,7 +88,7 @@ export const CoupleSection: React.FC = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="md:col-span-1 flex items-center justify-center py-2"
           >
-            <span className="font-arizonia text-3xl sm:text-4xl text-[#C2A773]">
+            <span className="font-arizonia text-3xl sm:text-4xl text-[#D4AF37]">
               With
             </span>
           </motion.div>
@@ -99,19 +99,19 @@ export const CoupleSection: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-white/95 backdrop-blur-sm p-8 sm:p-10 rounded-2xl shadow-card border border-[#C2A773]/35 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card"
           >
-            <span className="text-xs uppercase tracking-[0.25em] text-[#8E7340] font-semibold block mb-2 font-mono">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-mono">
               The Bride • மணமகள்
             </span>
-            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#252525] font-semibold">
+            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#FFFDF9] font-semibold">
               {couple.bride.fullName}
             </h3>
-            <div className="w-14 h-[1px] bg-[#C2A773]/60 mx-auto my-3" />
-            <p className="font-garamond text-base sm:text-lg text-[#735B31] font-medium leading-relaxed">
+            <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
+            <p className="font-garamond text-base sm:text-lg text-[#F5DEB3] font-medium leading-relaxed">
               Daughter of
               <br />
-              <span className="font-semibold text-[#252525]">
+              <span className="font-semibold text-[#FFFDF9]">
                 {couple.bride.parents.mother} & {couple.bride.parents.father}
               </span>
             </p>

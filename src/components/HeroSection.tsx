@@ -8,19 +8,15 @@ export const HeroSection: React.FC = () => {
   const { couple, invocation, dates } = weddingConfig;
 
   return (
-    <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-10 pb-20 md:pt-16 md:pb-28 px-4 overflow-hidden bg-gradient-to-b from-[#FAF9F7] via-[#F6F2EB] to-[#FAF9F7]">
+    <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-10 pb-20 md:pt-16 md:pb-28 px-4 overflow-hidden bg-transparent">
       {/* Floating Floral Petals */}
-      <FloatingPetals count={14} className="opacity-50" />
+      <FloatingPetals count={16} className="opacity-60" />
 
       {/* Cinematic Film Grain & Texture Overlay */}
-      <div className="absolute inset-0 cinematic-grain pointer-events-none opacity-40" />
-      <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none bg-repeat bg-center"
-        style={{ backgroundImage: `url(/assets/decorations/overlay-texture.png)` }}
-      />
+      <div className="absolute inset-0 cinematic-grain pointer-events-none opacity-30" />
 
       {/* Soft Ambient Gold Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-[#C2A773]/10 blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none -z-10" />
 
       <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
         {/* 1. Divine Lord Ganesha Emblem */}
@@ -34,7 +30,7 @@ export const HeroSection: React.FC = () => {
             <img
               src="/assets/decorations/lord-ganesha.png"
               alt="Lord Ganesha"
-              className="w-full h-full object-contain filter drop-shadow-md"
+              className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.4)]"
             />
           </div>
         </motion.div>
@@ -46,11 +42,11 @@ export const HeroSection: React.FC = () => {
           transition={{ delay: 0.3, duration: 0.9 }}
           className="mb-5 max-w-2xl px-4"
         >
-          <p className="font-hindi text-sm sm:text-base md:text-lg text-[#735B31] font-medium leading-relaxed tracking-wider whitespace-pre-line">
+          <p className="font-hindi text-sm sm:text-base md:text-lg text-[#F7E2B5] font-medium leading-relaxed tracking-wider whitespace-pre-line drop-shadow-sm">
             {invocation.ganeshaMantra.sanskrit}
           </p>
           {invocation.ganeshaMantra.englishTransliteration && (
-            <p className="mt-1 font-cormorant italic text-xs sm:text-sm text-[#7A7A7A] max-w-md mx-auto">
+            <p className="mt-1 font-cormorant italic text-xs sm:text-sm text-[#EAD2B2] max-w-md mx-auto">
               {invocation.ganeshaMantra.englishTransliteration}
             </p>
           )}
@@ -59,13 +55,13 @@ export const HeroSection: React.FC = () => {
         {/* Golden Ornamental Flourish Line */}
         <motion.div 
           initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 0.7, scaleX: 1 }}
+          animate={{ opacity: 0.8, scaleX: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
           className="flex items-center gap-3 w-40 my-2"
         >
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C2A773]" />
-          <span className="text-[#C2A773] text-xs">❖</span>
-          <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C2A773]" />
+          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+          <span className="text-[#D4AF37] text-xs">❖</span>
+          <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </motion.div>
 
         {/* 3. Staggered Cinematic Text Reveal */}
@@ -75,7 +71,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8, ease: 'easeOut' }}
-            className="font-cormorant tracking-[0.28em] uppercase text-xs sm:text-sm md:text-base text-[#8E7340] font-semibold mb-3 block"
+            className="font-cormorant tracking-[0.28em] uppercase text-xs sm:text-sm md:text-base text-[#E5C583] font-semibold mb-3 block"
           >
             Together with our families
           </motion.span>
@@ -85,7 +81,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-cinzel text-3xl sm:text-5xl md:text-6xl text-[#252525] font-normal tracking-wide uppercase leading-tight"
+            className="font-cinzel text-3xl sm:text-5xl md:text-6xl text-[#FFFDF9] font-normal tracking-wide uppercase leading-tight drop-shadow-md"
           >
             {couple.groom.fullName}
           </motion.h1>
@@ -97,7 +93,7 @@ export const HeroSection: React.FC = () => {
             transition={{ delay: 1.1, duration: 0.8 }}
             className="my-1 sm:my-2"
           >
-            <span className="font-arizonia text-3xl sm:text-4xl md:text-5xl text-[#C2A773] transform -rotate-3 block px-3">
+            <span className="font-arizonia text-3xl sm:text-4xl md:text-5xl text-[#D4AF37] transform -rotate-3 block px-3">
               &
             </span>
           </motion.div>
@@ -107,7 +103,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.35, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-cinzel text-3xl sm:text-5xl md:text-6xl text-[#252525] font-normal tracking-wide uppercase leading-tight"
+            className="font-cinzel text-3xl sm:text-5xl md:text-6xl text-[#FFFDF9] font-normal tracking-wide uppercase leading-tight drop-shadow-md"
           >
             {couple.bride.fullName}
           </motion.h2>
@@ -117,7 +113,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.6, duration: 0.8 }}
-            className="font-garamond italic text-base sm:text-lg md:text-xl text-[#735B31] mt-3 block tracking-wide"
+            className="font-garamond italic text-base sm:text-lg md:text-xl text-[#F5DEB3] mt-3 block tracking-wide"
           >
             are getting married
           </motion.span>
@@ -130,8 +126,8 @@ export const HeroSection: React.FC = () => {
           transition={{ delay: 1.8, duration: 0.8 }}
           className="mt-2 mb-10"
         >
-          <div className="px-6 py-2 rounded-full border border-[#C2A773]/50 bg-white/80 backdrop-blur-md shadow-sm">
-            <span className="font-cormorant text-base sm:text-lg text-[#5A4624] font-semibold tracking-wider">
+          <div className="px-6 py-2 rounded-full border border-[#D4AF37]/50 bg-[#25040B]/75 backdrop-blur-md shadow-lg">
+            <span className="font-cormorant text-base sm:text-lg text-[#FFF8E7] font-semibold tracking-wider">
               {dates.displayWeddingDate}
             </span>
           </div>

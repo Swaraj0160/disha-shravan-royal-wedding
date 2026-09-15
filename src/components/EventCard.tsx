@@ -25,12 +25,12 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative rounded-2xl overflow-hidden border transition-all duration-500 shadow-xl ${
+      className={`relative rounded-3xl overflow-hidden border transition-all duration-500 shadow-2xl ${
         isMuhurtham
-          ? 'bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E7] to-[#FFFDF9] border-[#D4AF37] ring-1 ring-[#D4AF37]/30 shadow-2xl'
+          ? 'bg-gradient-to-b from-[#2B040D]/90 via-[#3A0713]/90 to-[#23030A]/95 border-[#D4AF37] ring-2 ring-[#D4AF37]/35 shadow-2xl'
           : isReception
-          ? 'bg-gradient-to-b from-[#211A16] to-[#151210] text-[#FAF9F7] border-[#C2A773]/40'
-          : 'bg-white border-[#C2A773]/35'
+          ? 'bg-gradient-to-b from-[#1E0409]/90 to-[#120205]/95 text-[#FAF9F7] border-[#E5C583]/45'
+          : 'bg-[#25040B]/85 backdrop-blur-md border border-[#D4AF37]/45 text-[#FFFDF9]'
       }`}
     >
       {/* Muhurtham Sacred Golden Glow Vignette */}
@@ -124,51 +124,35 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
           <div>
             {/* Chapter Header / Subtitle */}
             <div className="flex items-center gap-2 mb-2">
-              <span className={`text-xs uppercase tracking-[0.25em] font-mono font-semibold ${
-                isReception ? 'text-[#E0B278]' : 'text-[#8E7340]'
-              }`}>
+              <span className="text-xs uppercase tracking-[0.25em] font-mono font-semibold text-[#D4AF37]">
                 Chapter 0{index + 1} • {event.subtitle}
               </span>
             </div>
 
             {/* Event Main Title */}
-            <h3 className={`font-cinzel text-2xl sm:text-3xl lg:text-4xl font-semibold mb-3 tracking-wide ${
-              isReception ? 'text-[#FAF9F7]' : 'text-[#252525]'
-            }`}>
+            <h3 className="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-semibold mb-3 tracking-wide text-[#FFFDF9] drop-shadow-sm">
               {event.title}
             </h3>
 
             {/* Tamil / Spiritual Subtext if applicable */}
             {isMuhurtham && (
-              <p className="font-tamil text-sm text-[#8E7340] mb-3 font-semibold">
+              <p className="font-tamil text-sm text-[#F7E2B5] mb-3 font-semibold">
                 மாங்கல்யம் தந்துனானேன மம ஜீவன ஹேதுனா
               </p>
             )}
 
             {/* Date & Time Badges */}
             <div className="flex flex-wrap gap-2.5 my-4">
-              <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${
-                isReception
-                  ? 'bg-white/10 border-white/20 text-[#FAF9F7]'
-                  : 'bg-[#FAF9F7] border-[#C2A773]/40 text-[#735B31]'
-              }`}>
-                <Calendar className="w-3.5 h-3.5 text-[#C2A773]" />
+              <div className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border bg-[#180206]/85 border-[#D4AF37]/45 text-[#F5E6C8]">
+                <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>{event.date}</span>
               </div>
-              <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${
-                isReception
-                  ? 'bg-white/10 border-white/20 text-[#FAF9F7]'
-                  : 'bg-[#FAF9F7] border-[#C2A773]/40 text-[#735B31]'
-              }`}>
-                <Clock className="w-3.5 h-3.5 text-[#C2A773]" />
+              <div className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border bg-[#180206]/85 border-[#D4AF37]/45 text-[#F5E6C8]">
+                <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>{event.time}</span>
               </div>
               {event.secondaryTime && (
-                <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${
-                  isReception
-                    ? 'bg-white/10 border-white/20 text-[#FAF9F7]'
-                    : 'bg-[#FAF9F7] border-[#C2A773]/40 text-[#735B31]'
-                }`}>
+                <div className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border bg-[#180206]/85 border-[#D4AF37]/45 text-[#F5E6C8]">
                   <span>{event.secondaryTime}</span>
                 </div>
               )}
@@ -176,25 +160,19 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
 
             {/* Description */}
             {event.description && (
-              <p className={`font-garamond italic text-base sm:text-lg mb-6 leading-relaxed ${
-                isReception ? 'text-[#D5C8B4]' : 'text-[#666666]'
-              }`}>
+              <p className="font-garamond italic text-base sm:text-lg mb-6 leading-relaxed text-[#F0DCBA]">
                 "{event.description}"
               </p>
             )}
 
             {/* Venue & Address */}
-            <div className={`pt-4 border-t flex items-start gap-3 ${
-              isReception ? 'border-white/15 text-[#FAF9F7]' : 'border-[#EBE5D8] text-[#252525]'
-            }`}>
-              <MapPin className="w-4 h-4 text-[#C2A773] flex-shrink-0 mt-1" />
+            <div className="pt-4 border-t border-[#D4AF37]/30 flex items-start gap-3 text-[#FFFDF9]">
+              <MapPin className="w-4 h-4 text-[#D4AF37] flex-shrink-0 mt-1" />
               <div>
-                <p className="font-semibold text-sm sm:text-base font-cormorant tracking-wide">
+                <p className="font-semibold text-sm sm:text-base font-cormorant tracking-wide text-[#FFFDF9]">
                   {event.venueName}
                 </p>
-                <p className={`text-xs sm:text-sm leading-relaxed mt-0.5 ${
-                  isReception ? 'text-[#A0988E]' : 'text-[#7A7A7A]'
-                }`}>
+                <p className="text-xs sm:text-sm leading-relaxed mt-0.5 text-[#D1B99F]">
                   {event.address}
                 </p>
               </div>
@@ -207,15 +185,9 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
               href={event.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-md group ${
-                isReception
-                  ? 'bg-[#E0B278] hover:bg-white text-[#211A16] border-[#E0B278]'
-                  : isMuhurtham
-                  ? 'bg-[#4A0E17] hover:bg-[#6B1D2F] text-[#FFFDF9] border-[#4A0E17]'
-                  : 'bg-white hover:bg-[#C2A773] text-[#735B31] hover:text-white border-[#C2A773]'
-              }`}
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] to-[#B8922E] hover:brightness-110 text-[#1E0308] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 shadow-xl group"
             >
-              <Navigation className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              <Navigation className="w-4 h-4 transition-transform group-hover:translate-x-0.5 text-[#1E0308]" />
               <span>Get Directions</span>
             </a>
           </div>

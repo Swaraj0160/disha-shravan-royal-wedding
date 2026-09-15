@@ -22,7 +22,15 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#252525] selection:bg-[#C2A773]/25 selection:text-[#5A4624] relative overflow-x-hidden">
+    <div className="min-h-screen bg-[url('/images/backgroundimage.png')] bg-cover bg-cente text-[#FFFDF9] selection:bg-[#D4AF37]/35 selection:text-[#FFF8E7] relative overflow-x-hidden">
+      {/* Fixed Full-Site Crimson Royal Background Texture */}
+      <div 
+        className="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-95"
+        style={{ backgroundImage: `url('/assets/images/backgroundimage.png')` }}
+      />
+      {/* Subtle Cinematic Vignette & Atmospheric Depth */}
+      <div className="fixed inset-0 pointer-events-none -z-10 bg-radial-gradient from-transparent via-[#2D060F]/35 to-[#160207]/80" />
+
       {/* Desktop Luxury Magnetic Custom Cursor */}
       <CustomCursor />
 

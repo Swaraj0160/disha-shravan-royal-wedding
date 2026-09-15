@@ -59,7 +59,7 @@ export const RSVPSection: React.FC = () => {
   };
 
   return (
-    <section id="rsvp" className="py-16 md:py-24 px-4 bg-[#FAF9F7] relative">
+    <section id="rsvp" className="py-20 md:py-28 px-4 bg-transparent relative">
       <div className="max-w-xl mx-auto">
         {/* Header */}
         <motion.div
@@ -69,18 +69,21 @@ export const RSVPSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-10"
         >
-          <span className="font-arizonia text-2xl sm:text-3xl text-[#C2A773] block mb-1">
+          <span className="font-arizonia text-2xl sm:text-3xl text-[#F7E2B5] block mb-1">
             Your Presence Matters
           </span>
-          <h2 className="font-cinzel text-2xl sm:text-4xl text-[#252525] font-semibold tracking-wide uppercase">
+          <h2 className="font-cinzel text-2xl sm:text-4xl text-[#FFFDF9] font-semibold tracking-wide uppercase">
             RSVP
           </h2>
-          <div className="flex items-center justify-center gap-3 w-28 mx-auto mt-3 opacity-50">
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
-            <span className="text-[#C2A773] text-xs">❖</span>
-            <div className="h-[1px] flex-1 bg-[#C2A773]" />
+          <p className="font-tamil text-sm text-[#F0D59E] mt-1 font-medium">
+            தங்கள் வருகையை உறுதி செய்க
+          </p>
+          <div className="flex items-center justify-center gap-3 w-28 mx-auto mt-3 opacity-60">
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+            <span className="text-[#D4AF37] text-xs">❖</span>
+            <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]" />
           </div>
-          <p className="font-garamond italic text-sm sm:text-base text-[#7A7A7A] mt-2">
+          <p className="font-garamond italic text-sm sm:text-base text-[#E8D1A7]/90 mt-2">
             Please let us know if you will be able to join our celebration.
           </p>
         </motion.div>
@@ -91,23 +94,29 @@ export const RSVPSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.8 }}
-          className="bg-white p-6 sm:p-10 rounded-2xl shadow-card border border-[#C2A773]/30"
+          className="bg-[#25040B]/85 backdrop-blur-md p-6 sm:p-10 rounded-3xl shadow-2xl border border-[#D4AF37]/45 relative overflow-hidden"
         >
+          {/* Subtle corner golden filigree */}
+          <div className="absolute top-2 left-2 text-[#D4AF37]/30 text-xs select-none">✦</div>
+          <div className="absolute top-2 right-2 text-[#D4AF37]/30 text-xs select-none">✦</div>
+          <div className="absolute bottom-2 left-2 text-[#D4AF37]/30 text-xs select-none">✦</div>
+          <div className="absolute bottom-2 right-2 text-[#D4AF37]/30 text-xs select-none">✦</div>
+
           {successMessage ? (
             <div className="text-center py-6">
-              <div className="w-14 h-14 rounded-full bg-[#C2A773]/15 text-[#C2A773] flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F7E2B5] flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <CheckCircle className="w-8 h-8" />
               </div>
-              <h3 className="font-cinzel text-xl sm:text-2xl text-[#252525] font-semibold mb-2">
+              <h3 className="font-cinzel text-xl sm:text-2xl text-[#FFFDF9] font-semibold mb-2">
                 Response Received!
               </h3>
-              <p className="font-garamond text-base sm:text-lg text-[#735B31] mb-6 leading-relaxed">
+              <p className="font-garamond text-base sm:text-lg text-[#F5E6CC] mb-6 leading-relaxed">
                 {successMessage}
               </p>
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-6 py-2.5 rounded-lg border border-[#C2A773] text-[#735B31] hover:bg-[#C2A773] hover:text-white text-xs uppercase tracking-wider transition-colors duration-200"
+                className="px-6 py-2.5 rounded-xl border border-[#D4AF37] text-[#F7E2B5] hover:bg-gradient-to-r hover:from-[#D4AF37] hover:to-[#B38D28] hover:text-[#1E0308] text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md"
               >
                 Submit Another Response
               </button>
@@ -115,15 +124,15 @@ export const RSVPSection: React.FC = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
-                <div className="flex items-center gap-2 p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <div className="flex items-center gap-2 p-3.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs sm:text-sm">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400" />
                   <span>{error}</span>
                 </div>
               )}
 
               {/* Guest Name */}
               <div>
-                <label htmlFor="rsvp-name" className="block text-xs uppercase tracking-wider text-[#735B31] font-semibold mb-1.5 font-mono">
+                <label htmlFor="rsvp-name" className="block text-xs uppercase tracking-wider text-[#F7E2B5] font-semibold mb-1.5 font-mono">
                   Guest Name *
                 </label>
                 <input
@@ -133,13 +142,13 @@ export const RSVPSection: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full px-4 py-3 rounded-lg border border-[#EBE5D8] focus:border-[#C2A773] focus:ring-1 focus:ring-[#C2A773] outline-none text-[#252525] text-sm sm:text-base transition-colors bg-[#FAF9F7]/60"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D4AF37]/35 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none text-[#FFFDF9] placeholder-[#E8D1A7]/40 text-sm sm:text-base transition-colors bg-[#180207]/75 backdrop-blur-sm"
                 />
               </div>
 
               {/* Guest WhatsApp Number */}
               <div>
-                <label htmlFor="rsvp-whatsapp" className="block text-xs uppercase tracking-wider text-[#735B31] font-semibold mb-1.5 font-mono">
+                <label htmlFor="rsvp-whatsapp" className="block text-xs uppercase tracking-wider text-[#F7E2B5] font-semibold mb-1.5 font-mono">
                   WhatsApp Number *
                 </label>
                 <input
@@ -149,21 +158,21 @@ export const RSVPSection: React.FC = () => {
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-4 py-3 rounded-lg border border-[#EBE5D8] focus:border-[#C2A773] focus:ring-1 focus:ring-[#C2A773] outline-none text-[#252525] text-sm sm:text-base transition-colors bg-[#FAF9F7]/60"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D4AF37]/35 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none text-[#FFFDF9] placeholder-[#E8D1A7]/40 text-sm sm:text-base transition-colors bg-[#180207]/75 backdrop-blur-sm"
                 />
               </div>
 
               {/* Attendance Options */}
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#735B31] font-semibold mb-2 font-mono">
+                <label className="block text-xs uppercase tracking-wider text-[#F7E2B5] font-semibold mb-2 font-mono">
                   Attendance *
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label
-                    className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-all duration-200 ${
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 ${
                       attendance === 'Joyfully Attending'
-                        ? 'border-[#C2A773] bg-[#C2A773]/10 text-[#252525] font-medium shadow-sm'
-                        : 'border-[#EBE5D8] bg-[#FAF9F7]/40 text-[#7A7A7A] hover:border-[#C2A773]/50'
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#FFFDF9] font-medium shadow-md'
+                        : 'border-[#D4AF37]/25 bg-[#180207]/50 text-[#E8D1A7]/70 hover:border-[#D4AF37]/50'
                     }`}
                   >
                     <input
@@ -172,16 +181,16 @@ export const RSVPSection: React.FC = () => {
                       value="Joyfully Attending"
                       checked={attendance === 'Joyfully Attending'}
                       onChange={() => setAttendance('Joyfully Attending')}
-                      className="accent-[#C2A773] w-4 h-4"
+                      className="accent-[#D4AF37] w-4 h-4"
                     />
                     <span className="text-sm">Joyfully Attending</span>
                   </label>
 
                   <label
-                    className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-all duration-200 ${
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 ${
                       attendance === 'Regretfully Declining'
-                        ? 'border-[#C2A773] bg-[#C2A773]/10 text-[#252525] font-medium shadow-sm'
-                        : 'border-[#EBE5D8] bg-[#FAF9F7]/40 text-[#7A7A7A] hover:border-[#C2A773]/50'
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#FFFDF9] font-medium shadow-md'
+                        : 'border-[#D4AF37]/25 bg-[#180207]/50 text-[#E8D1A7]/70 hover:border-[#D4AF37]/50'
                     }`}
                   >
                     <input
@@ -190,7 +199,7 @@ export const RSVPSection: React.FC = () => {
                       value="Regretfully Declining"
                       checked={attendance === 'Regretfully Declining'}
                       onChange={() => setAttendance('Regretfully Declining')}
-                      className="accent-[#C2A773] w-4 h-4"
+                      className="accent-[#D4AF37] w-4 h-4"
                     />
                     <span className="text-sm">Regretfully Declining</span>
                   </label>
@@ -202,17 +211,17 @@ export const RSVPSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg bg-[#252525] hover:bg-[#C2A773] text-white font-medium text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-md group disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C365] to-[#B38D28] hover:from-[#E5C365] hover:to-[#D4AF37] text-[#1E0308] font-bold text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-xl hover:shadow-2xl group disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#C2A773]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#1E0308]" />
                       <span>Submitting RSVP...</span>
                     </>
                   ) : (
                     <>
                       <span>Send RSVP</span>
-                      <Send className="w-4 h-4 text-[#C2A773] group-hover:text-white transition-colors" />
+                      <Send className="w-4 h-4 text-[#1E0308] group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
                 </button>

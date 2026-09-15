@@ -68,8 +68,8 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
       <div className="relative flex items-center gap-2">
         {/* Playing audio title pill */}
         {isPlaying && (
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#C2A773]/50 text-[#E0B278] text-xs font-serif shadow-lg animate-fade-in">
-            <Music className="w-3 h-3 text-[#C2A773] animate-bounce" />
+          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#25040B]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#F7E2B5] text-xs font-serif shadow-xl animate-fade-in">
+            <Music className="w-3.5 h-3.5 text-[#D4AF37] animate-bounce" />
             <span>{weddingConfig.audio.title}</span>
           </div>
         )}
@@ -81,8 +81,8 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
           title={isPlaying ? 'Mute music' : 'Play music'}
           className={`relative group flex items-center justify-center w-14 h-14 rounded-full backdrop-blur-md transition-all duration-300 shadow-2xl border ${
             isPlaying
-              ? 'bg-[#181310]/90 border-[#D4AF37] text-[#D4AF37] ring-2 ring-[#D4AF37]/30 shadow-[#D4AF37]/20'
-              : 'bg-black/70 border-white/30 text-white/80 hover:text-white'
+              ? 'bg-[#25040B]/95 border-[#D4AF37] text-[#D4AF37] ring-2 ring-[#D4AF37]/40 shadow-[#D4AF37]/30'
+              : 'bg-[#1E0308]/85 border-[#D4AF37]/30 text-[#FFFDF9]/80 hover:text-white'
           }`}
         >
           {isPlaying ? (
