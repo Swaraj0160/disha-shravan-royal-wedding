@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 export interface CountdownTime {
   days: number;
@@ -15,10 +15,10 @@ export interface CountdownTime {
 }
 
 export function useCountdown(targetDateIso: string): CountdownTime {
-  const calculateRemaining = (): CountdownTime => {
+  const calculateRemaining = useCallback((): CountdownTime => {
     const target = new Date(targetDateIso).getTime();
-    const now = new Date().getTime();
-    const diff = target - now;
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
 
     if (diff <= 0) {
       return {
@@ -28,11 +28,11 @@ export function useCountdown(targetDateIso: string): CountdownTime {
         seconds: 0,
         isExpired: true,
         formatted: {
-          days: "00",
-          hours: "00",
-          minutes: "00",
-          seconds: "00"
-        }
+          days: '00',
+          hours: '00',
+          minutes: '00',
+          seconds: '00',
+        },
       };
     }
 
@@ -51,20 +51,38 @@ export function useCountdown(targetDateIso: string): CountdownTime {
         days: days < 10 ? `0${days}` : `${days}`,
         hours: hours < 10 ? `0${hours}` : `${hours}`,
         minutes: minutes < 10 ? `0${minutes}` : `${minutes}`,
-        seconds: seconds < 10 ? `0${seconds}` : `${seconds}`
-      }
+        seconds: seconds < 10 ? `0${seconds}` : `${seconds}`,
+      },
     };
-  };
+  }, [targetDateIso]);
 
   const [timeLeft, setTimeLeft] = useState<CountdownTime>(calculateRemaining);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateRemaining());
-    }, 1000);
+    const update = () => setTimeLeft(calculateRemaining());
 
-    return () => clearInterval(timer);
-  }, [targetDateIso]);
+    update();
+    const timer = setInterval(update, 1000);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        update();
+      }
+    };
+
+    const handleFocus = () => {
+      update();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', handleFocus);
+
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [calculateRemaining]);
 
   return timeLeft;
 }

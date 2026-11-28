@@ -1,18 +1,52 @@
 import type { WeddingConfig } from '../types/wedding';
 
+const weddingSiteUrl = "https://disha-shravan-royal-wedding.vercel.app";
+const verifiedMapsDestination = "https://www.google.com/maps/dir/?api=1&destination=19.3122856,72.8978805";
+
+const rawWhatsAppMessage = `🌸 ॥ श्री सिद्धनाथ प्रसन्न ॥ 🌸
+
+💐 *सप्रेम विवाह निमंत्रण* 💐
+
+With immense joy and love, we cordially invite you and your family to celebrate the auspicious wedding of
+
+❤️ *Disha & Shravan* ❤️
+
+📅 *Date:* Saturday, 19 December 2026
+
+🕰️ *शुभमुहूर्त:* 12:40 PM IST
+
+📍 *विवाहस्थळ:*
+Lemon Tree Hotel, Fountain City Waterpark, NH-48, Vasai.
+
+💌 *Open our special wedding invitation:*
+${weddingSiteUrl}
+
+🗺️ *Venue & Directions:*
+${verifiedMapsDestination}
+
+आपण सहकुटुंब उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही मनापासून विनंती.
+
+Your presence and blessings will make our celebration truly complete.
+
+*आपले विनीत,*
+*सौ. संगीता व श्री. दिलीप संपतराव माने*
+*चि. चैतन्य, चि. सागर व समस्त माने परिवार* 🙏`;
+
 export const weddingConfig: WeddingConfig = {
   meta: {
-    title: "Arjun Weds Meenakshi - Tamil Wedding Invitation",
+    title: "Disha & Shravan | सप्रेम विवाह निमंत्रण",
     description:
-      "With the blessings of our elders, we joyfully invite you to celebrate the wedding of Arjun & Meenakshi, a beautiful beginning filled with love, tradition, and togetherness.",
-    siteUrl: "https://arjunwedsmeenakshi.com",
-    ogImage: "/assets/images/couple-portrait.jpg"
+      "With love and blessings, we invite you to celebrate our beautiful new beginning. 19 December 2026 · 12:40 PM IST · Lemon Tree Hotel, Vasai.",
+    siteUrl: weddingSiteUrl,
+    ogImage: "/assets/images/og-image.jpg"
   },
 
   openingCover: {
     video: "/assets/video/envelope-open.mp4",
     poster: "/assets/images/envelope-poster.jpg",
-    tapHint: "Tap to Open"
+    tapHint: "Open Invitation",
+    monogram: "D&S",
+    invitationHeading: "सप्रेम विवाह निमंत्रण"
   },
 
   audio: {
@@ -22,352 +56,172 @@ export const weddingConfig: WeddingConfig = {
   },
 
   couple: {
-    title: "Arjun Weds Meenakshi",
-    subtitle: "A Beautiful Beginning",
+    title: "Disha & Shravan",
+    subtitle: "Two hearts, two families, one beautiful beginning.",
+    monogram: "D&S",
+    traditionalTitle: "चि. सौ. कां. दिशा आणि चि. श्रवण",
+    divineBlessing: "॥ श्री सिद्धनाथ प्रसन्न ॥",
+    invitationHeading: "सप्रेम विवाह निमंत्रण",
 
-    heroImage: "/assets/images/hero-couple.jpg",
-    portraitImage: "/assets/images/couple-portrait.jpg",
-
-    groom: {
-      title: "Er.",
-      name: "Arjun",
-      fullName: "Er. Arjun",
-      role: "Groom",
-
-      parents: {
-        father: "Shri R. Srinivasan",
-        mother: "Smt. Lakshmi Srinivasan"
-      }
-    },
+    heroImage: "/assets/images/couple-portrait.webp",
+    portraitImage: "/assets/images/couple-portrait.webp",
 
     bride: {
-      title: "Ms.",
-      name: "Meenakshi",
-      fullName: "Ms. Meenakshi",
+      title: "चि. सौ. कां.",
+      name: "Disha",
+      marathiName: "दिशा",
+      fullName: "Disha",
+      traditionalName: "चि. सौ. कां. दिशा",
       role: "Bride",
+      marathiRole: "वधू",
 
       parents: {
-        father: "Shri S. Ramesh",
-        mother: "Smt. Meena Ramesh"
-      }
+        father: "श्री. दिलीप संपतराव माने",
+        mother: "सौ. संगीता"
+      },
+
+      lineage: "सौ. संगीता व श्री. दिलीप संपतराव माने यांची सुकन्या",
+      grandlineage: "कै. संपतराव यशवंतराव माने यांची नात",
+      englishLineage: "Beloved daughter of Mrs. Sangeeta and Mr. Dilip Sampatrao Mane.",
+      englishGrandlineage: "Granddaughter of the late Sampatrao Yashwantrao Mane."
+    },
+
+    groom: {
+      title: "चि.",
+      name: "Shravan",
+      marathiName: "श्रवण",
+      fullName: "Shravan",
+      traditionalName: "चि. श्रवण",
+      role: "Groom",
+      marathiRole: "वर",
+
+      parents: {
+        father: "कै. सुबोध विष्णुपंत दळवी",
+        mother: ""
+      },
+
+      lineage: "कै. सुबोध विष्णुपंत दळवी यांचे द्वितीय चिरंजीव",
+      englishLineage: "Second son of the late Subodh Vishnupant Dalvi."
     }
   },
 
   dates: {
-    wedding: "2026-11-29T09:00:00+05:30",
-    engagement: "2026-11-27T18:00:00+05:30",
-
+    wedding: "2026-12-19T12:40:00+05:30",
     timezone: "Asia/Kolkata",
-
-    displayWeddingDate: "Nov 29, 2026",
-    displayShortDate: "29-11-2026"
+    displayWeddingDate: "Saturday, 19 December 2026",
+    displayShortDate: "19-12-2026",
+    muhurat: "12:40 PM IST",
+    marathiMuhurat: "दुपारी १२:४० वा.",
+    traditionalDate: "मार्गशीर्ष शु. १०, शके १९४८"
   },
 
   invocation: {
+    divineBlessing: "॥ श्री सिद्धनाथ प्रसन्न ॥",
+    invitationHeading: "सप्रेम विवाह निमंत्रण",
     ganeshaMantra: {
-      sanskrit: "ஓம் கம் கணபதயே நமஹ",
-      englishTransliteration: "Om Gam Ganapataye Namaha",
+      sanskrit: "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+      englishTransliteration: "Vakratunda Mahakaya Suryakoti Samaprabha | Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||",
       meaning:
-        "With the blessings of Lord Ganesha, we begin this beautiful journey of love, harmony and togetherness."
+        "O Lord Ganesha of curved trunk and the brilliance of a million suns, please make all our auspicious endeavors free of obstacles, always."
     },
 
     blessings: {
-      intro: "With the divine blessings of",
-
-      elders: [
-        "Late Shri R. Subramanian & Late Smt. Saraswathi",
-        "Late Shri S. Krishnan & Late Smt. Janaki"
-      ],
-
+      intro: "Two hearts, two families, one beautiful beginning.",
       invitationNote:
-        "we cordially invite you and your family to grace the wedding ceremony of"
+        "With the blessings of our families, we warmly invite you and your loved ones to celebrate the beautiful beginning of Disha and Shravan's new journey."
     }
   },
 
   events: [
     {
-      id: "nichayathartham",
-      title: "Nichayathartham",
-      subtitle: "The Engagement Ceremony",
-
-      date: "Nov 27, 2026",
-      time: "06:00 PM",
-
+      id: "shubhvivaah",
+      title: "शुभविवाह",
+      subtitle: "WEDDING CEREMONY",
+      date: "Saturday, 19 December 2026",
+      time: "12:40 PM IST",
+      secondaryTime: "दुपारी १२:४० वा. • मार्गशीर्ष शु. १०, शके १९४८",
       description:
-        "A traditional exchange of rings and blessings as the families come together to celebrate the union.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-
-      image: "/assets/images/event-engagement.jpg"
-    },
-
-    {
-      id: "vratham",
-      title: "Vratham",
-      subtitle: "Seeking Divine Blessings",
-
-      date: "Nov 28, 2026",
-      time: "08:00 AM",
-
-      description:
-        "A sacred ceremony performed by both families seeking the blessings of the ancestors and the divine before the wedding.",
-
-      venueName: "At Our Residence",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-      image: "/assets/images/Vratham.jpg"
-    },
-
-    {
-      id: "janavasam",
-      title: "Janavasam",
-      subtitle: "The Groom's Procession",
-
-      date: "Nov 28, 2026",
-      time: "06:00 PM",
-
-      description:
-        "Join us for an evening of music, celebration and the traditional Janavasam procession welcoming the groom.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-      image: "/assets/images/Janavasam.jpg"
-    },
-
-    {
-      id: "kashi-yatra",
-      title: "Kashi Yatra",
-      subtitle: "A Playful Tradition",
-
-      date: "Nov 29, 2026",
-      time: "08:30 AM",
-
-      description:
-        "A cherished Tamil wedding tradition where the groom symbolically sets out on a spiritual journey before being lovingly persuaded to embrace married life.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-      image: "/assets/images/kashi-yatra.jpg"
-    },
-
-    {
-      id: "oonjal",
-      title: "Oonjal",
-      subtitle: "Love, Laughter & Blessings",
-
-      date: "Nov 29, 2026",
-      time: "09:00 AM",
-
-      description:
-        "The bride and groom are seated together on the traditional swing as family and friends shower them with blessings.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-      image: "/assets/images/Oonjal.jpg"
-    },
-
-    {
-      id: "muhurtham",
-      title: "Muhurtham",
-      subtitle: "The Sacred Wedding",
-
-      date: "Nov 29, 2026",
-      time: "10:30 AM",
-
-      description:
-        "The auspicious wedding ceremony featuring the sacred Thaali Kettu, Sapthapathi and traditional Tamil wedding rituals.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-      image: "/assets/images/Muhurtham.jpg"
-    },
-
-    {
-      id: "reception",
-      title: "Reception",
-      subtitle: "An Evening of Celebration",
-
-      date: "Nov 29, 2026",
-      time: "06:30 PM",
-
-      description:
-        "An evening of joy, music, delicious food and cherished moments with our family and friends.",
-
-      venueName: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-
-      mapsUrl: "https://maps.google.com",
-
+        "With divine blessings and heartfelt joy, we warmly invite you to grace the sacred wedding ceremony of Disha and Shravan.",
+      venueName: "Lemon Tree Hotel, Vasai",
+      address:
+        "Fountain City Waterpark, 92/B, NH-48, Sasunavghar, Taluka Vasai, District Palghar, Mumbai–Ahmedabad Highway, Maharashtra – 401208, India.",
+      mapsUrl: verifiedMapsDestination,
       image: "/assets/images/event-wedding.jpg"
     }
   ],
 
   venues: [
     {
-      id: "venue-engagement",
-      type: "Nichayathartham Venue",
-      name: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-      mapsUrl: "https://maps.google.com"
-    },
-
-    {
       id: "venue-wedding",
-      type: "Wedding Venue",
-      name: "Sri Lakshmi Mahal",
-      address: "Coimbatore, Tamil Nadu",
-      mapsUrl: "https://maps.google.com"
+      type: "विवाहस्थळ • Wedding Venue",
+      name: "Lemon Tree Hotel, Vasai",
+      address:
+        "Fountain City Waterpark, 92/B, NH-48, Sasunavghar, Taluka Vasai, District Palghar, Mumbai–Ahmedabad Highway, Maharashtra – 401208, India.",
+      mapsUrl: verifiedMapsDestination,
+      viewMapUrl: "https://maps.google.com/?q=19.3122856,72.8978805",
+      coordinates: {
+        lat: 19.3122856,
+        lng: 72.8978805
+      }
     }
   ],
 
   wishes: [
     {
-      id: "w1",
-      name: "Karthik",
+      id: "blessing-main",
+      name: "समस्त माने व दळवी परिवार",
       message:
-        "Wishing the beautiful couple a lifetime filled with love, laughter and togetherness! 💛🌸"
-    },
-
-    {
-      id: "w2",
-      name: "Priya",
-      message:
-        "May your journey together be blessed with endless happiness, prosperity and beautiful memories. 💐❤️"
-    },
-
-    {
-      id: "w3",
-      name: "Rohan & Sneha",
-      message:
-        "Congratulations to you both! May your married life be filled with love, laughter and countless blessings. 💍✨"
-    },
-
-    {
-      id: "w4",
-      name: "Vignesh",
-      message:
-        "Wishing you both a wonderful beginning and a beautiful life together. வாழ்க வளமுடன்! ❤️"
-    },
-
-    {
-      id: "w5",
-      name: "Divya",
-      message:
-        "May Lord Ganesha bless your new journey with happiness, peace and prosperity. Congratulations! 🌸"
-    },
-
-    {
-      id: "w6",
-      name: "Suresh & Family",
-      message:
-        "Heartiest congratulations to the lovely couple. May your home always be filled with love and laughter. 🙏❤️"
+        "May the sacred bond of Disha and Shravan be showered with eternal love, harmony, good health, and boundless prosperity. ॥ शुभमस्तु ॥"
     }
   ],
 
-  family: {
-    withRegards: [
-      "R. Srinivasan - Lakshmi",
-      "S. Ramesh - Meena",
-      "K. Mahesh - Revathi",
-      "V. Suresh - Kavitha"
-    ],
-
-    withBestCompliments: [
-      "Karthik - Priya",
-      "Vignesh - Divya",
-      "Arun - Swetha",
-      "Sathish - Nandhini",
-      "Prakash - Anitha",
-      "Ravi - Deepa",
-      "Gokul - Harini",
-      "Mohan - Shalini"
-    ],
-
-    littleFlowers: [
-      "Aadhira",
-      "Aarav",
-      "Dhruv",
-      "Nila",
-      "Rithvik",
-      "Ishaan",
-      "Ananya",
-      "Kavin",
-      "Diya",
-      "Yuvan",
-      "Aadhav",
-      "Varsha",
-      "Sanjay",
-      "Harini"
-    ],
-
-    ourConcerns: [
-      "Sri Lakshmi Textiles, Coimbatore",
-      "Srinivasa Traders, Coimbatore",
-      "Ramesh & Sons, Tiruppur",
-      "Meena Silks, Coimbatore"
-    ]
-  },
-
-  rsvp: {
-    enabled: false,
-
-    coordinators: [
-      {
-        name: "Mr. R. Srinivasan",
-        phone: "+919876543210",
-        displayPhone: "+91 98765 43210",
-        whatsappUrl: "https://wa.me/919876543210",
-        callUrl: "tel:+919876543210"
-      },
-
-      {
-        name: "Mr. Karthik",
-        phone: "+919876543211",
-        displayPhone: "+91 98765 43211",
-        whatsappUrl: "https://wa.me/919876543211",
-        callUrl: "tel:+919876543211"
-      }
-    ]
-  },
-
   reminder: {
-    title: "The Auspicious Day Awaits",
-    subtitle:
-      "Your presence and blessings will make our celebration truly special.",
-
+    title: "Add to Calendar",
+    subtitle: "Your presence and blessings will make our celebration truly complete.",
     instruction:
-      "Tap the button below and select \"Save\" to add the wedding to your calendar and receive a reminder before our special day.",
-
+      "Tap the button below to add the auspicious wedding ceremony to your Google Calendar.",
     calendarEvent: {
-      title: "Wedding of Arjun & Meenakshi",
-
+      title: "Disha & Shravan — शुभविवाह",
       description:
-        "Join us in celebrating the wedding ceremony of Arjun & Meenakshi. The auspicious Muhurtham begins at 10:30 AM.",
-
+        "Auspicious Wedding Ceremony of Disha & Shravan (शुभविवाह) at Lemon Tree Hotel, Vasai. Auspicious Muhurat: 12:40 PM IST.",
       location:
-        "Sri Lakshmi Mahal, Coimbatore, Tamil Nadu",
-
-      startDate: "20261129T103000",
-      endDate: "20261129T130000"
+        "Lemon Tree Hotel, Fountain City Waterpark, 92/B, NH-48, Sasunavghar, Taluka Vasai, District Palghar, Maharashtra 401208, India",
+      startDate: "20261219T124000",
+      endDate: "20261219T160000"
     }
   },
 
+  familyInvitation: {
+    headline: "Your presence is our most beautiful blessing.",
+    subtext:
+      "With immense joy and love, we invite you and your family to join us in celebrating the auspicious wedding of Disha and Shravan.",
+    subtext2:
+      "Your presence and blessings will make our celebration truly complete.",
+    marathiNote:
+      "आपण सहकुटुंब उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही मनापासून विनंती.",
+    closingHeading: "आपले विनीत,",
+    inviters: [
+      "सौ. संगीता व श्री. दिलीप संपतराव माने",
+      "चि. चैतन्य, चि. सागर व समस्त माने परिवार"
+    ],
+    traditionalClosing: "॥ शुभमस्तु ॥"
+  },
+
+  whatsappShare: {
+    text: rawWhatsAppMessage,
+    shareUrl: `https://wa.me/?text=${encodeURIComponent(rawWhatsAppMessage)}`
+  },
+
+  signature: {
+    text: "Made with love by Swaraj ❤️",
+    authorName: "Swaraj",
+    authorUrl: "https://github.com/Swaraj0160"
+  },
+
   footer: {
-    title: "Arjun Weds Meenakshi",
-    date: "29-11-2026",
-    creditText: "Crafted with love",
-    creditLink: "https://ateliertechnologysolutions.com/"
+    title: "Disha & Shravan",
+    date: "19 December 2026",
+    creditText: "Made with love by",
+    creditLink: "https://github.com/Swaraj0160"
   }
 };

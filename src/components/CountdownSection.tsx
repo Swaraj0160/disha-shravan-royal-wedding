@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import { weddingConfig } from '../config/wedding';
 import { useCountdown } from '../hooks/useCountdown';
 
@@ -7,10 +8,10 @@ export const CountdownSection: React.FC = () => {
   const countdown = useCountdown(weddingConfig.dates.wedding);
 
   const units = [
-    { label: 'DAYS', value: countdown.formatted.days },
-    { label: 'HOURS', value: countdown.formatted.hours },
-    { label: 'MINUTES', value: countdown.formatted.minutes },
-    { label: 'SECONDS', value: countdown.formatted.seconds },
+    { label: 'DAYS', marathiLabel: 'दिवस', value: countdown.formatted.days },
+    { label: 'HOURS', marathiLabel: 'तास', value: countdown.formatted.hours },
+    { label: 'MINUTES', marathiLabel: 'मिनिटे', value: countdown.formatted.minutes },
+    { label: 'SECONDS', marathiLabel: 'सेकंद', value: countdown.formatted.seconds },
   ];
 
   return (
@@ -32,7 +33,7 @@ export const CountdownSection: React.FC = () => {
             The Auspicious Countdown
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl md:text-5xl text-[#FFFDF9] font-semibold tracking-wider uppercase drop-shadow-md">
-            One Step Closer to Forever
+            Counting the moments until forever...
           </h2>
           <div className="flex items-center justify-center gap-3 w-32 mx-auto mt-4 opacity-70">
             <div className="h-[1px] flex-1 bg-[#D4AF37]" />
@@ -41,47 +42,78 @@ export const CountdownSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Large Editorial Countdown Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-3xl mx-auto">
-          {units.map((unit, idx) => (
-            <motion.div
-              key={unit.label}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.7 }}
-              className="relative p-6 sm:p-8 rounded-2xl bg-[#25040B]/85 backdrop-blur-md border border-[#D4AF37]/45 shadow-2xl flex flex-col items-center justify-center wedding-card group"
-            >
-              {/* Dual Gold Hairline Accent */}
-              <div className="absolute top-2 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
-              <div className="absolute bottom-2 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
+        {/* If countdown has expired, show graceful celebration message */}
+        {countdown.isExpired ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            className="p-8 sm:p-12 rounded-3xl bg-[#25040B]/90 backdrop-blur-md border border-[#D4AF37] shadow-2xl max-w-2xl mx-auto"
+          >
+            <div className="w-14 h-14 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#F7E2B5] flex items-center justify-center mx-auto mb-4">
+              <Sparkles className="w-7 h-7 text-[#D4AF37] animate-spin" style={{ animationDuration: '8s' }} />
+            </div>
+            <h3 className="font-hindi text-3xl sm:text-4xl text-[#F7E2B5] font-bold mb-3">
+              ॥ शुभविवाह संपन्न ॥
+            </h3>
+            <p className="font-cormorant text-lg sm:text-xl text-[#FFFDF9] leading-relaxed mb-4">
+              The auspicious Muhurat has arrived! Disha &amp; Shravan have embarked on their sacred journey of eternal love and togetherness.
+            </p>
+            <p className="font-hindi text-sm sm:text-base text-[#EAD2B2]">
+              आपण दिलेल्या मनःपूर्वक शुभाशीर्वादाबद्दल हार्दिक धन्यवाद!
+            </p>
+          </motion.div>
+        ) : (
+          /* Large Editorial Countdown Grid */
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-3xl mx-auto">
+            {units.map((unit, idx) => (
+              <motion.div
+                key={unit.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.7 }}
+                className="relative p-6 sm:p-8 rounded-2xl bg-[#25040B]/85 backdrop-blur-md border border-[#D4AF37]/45 shadow-2xl flex flex-col items-center justify-center wedding-card group min-w-[120px]"
+              >
+                {/* Dual Gold Hairline Accent */}
+                <div className="absolute top-2 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
+                <div className="absolute bottom-2 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
 
-              {/* Large Editorial Number */}
-              <div className="font-cinzel text-4xl sm:text-5xl md:text-6xl font-bold text-[#F7E2B5] group-hover:text-[#FFFDF9] transition-colors duration-300 tracking-tight drop-shadow-sm">
-                {unit.value}
-              </div>
+                {/* Large Editorial Number with tabular nums to prevent layout jitter */}
+                <div className="font-cinzel text-4xl sm:text-5xl md:text-6xl font-bold text-[#F7E2B5] group-hover:text-[#FFFDF9] transition-colors duration-300 tracking-tight drop-shadow-sm tabular-nums select-none">
+                  {unit.value}
+                </div>
 
-              {/* Label */}
-              <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-[#D4AF37] font-semibold mt-2">
-                {unit.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
+                {/* English & Marathi Labels */}
+                <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-[#D4AF37] font-semibold mt-2">
+                  {unit.label}
+                </span>
+                <span className="text-[11px] font-hindi text-[#D1B99F] mt-0.5">
+                  {unit.marathiLabel}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         {/* Dynamic Wedding Date Note */}
-        <motion.p
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-10 font-cormorant italic text-base sm:text-lg text-[#F5DEB3]"
+          className="mt-10 space-y-1"
         >
-          Until the joyous union and sacred Muhurtham on{' '}
-          <span className="font-semibold text-[#FFFDF9] not-italic underline decoration-[#D4AF37]/50 underline-offset-4">
-            {weddingConfig.dates.displayWeddingDate}
-          </span>
-        </motion.p>
+          <p className="font-cormorant italic text-base sm:text-lg text-[#F5DEB3]">
+            Until the auspicious wedding ceremony on{' '}
+            <span className="font-semibold text-[#FFFDF9] not-italic underline decoration-[#D4AF37]/50 underline-offset-4">
+              {weddingConfig.dates.displayWeddingDate}
+            </span>
+          </p>
+          <p className="font-hindi text-sm text-[#E5C583]">
+            शुभमुहूर्त: {weddingConfig.dates.marathiMuhurat} • {weddingConfig.dates.traditionalDate}
+          </p>
+        </motion.div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { Heart } from 'lucide-react';
 import { weddingConfig } from '../config/wedding';
 
 export const Footer: React.FC = () => {
-  const { footer } = weddingConfig;
+  const { footer, couple } = weddingConfig;
 
   return (
     <footer className="py-16 sm:py-24 px-4 bg-[#180207] text-[#FFFDF9] text-center relative border-t border-[#D4AF37]/35 overflow-hidden">
@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
         {/* Ornate Monogram */}
         <div className="w-14 h-14 rounded-full border border-[#D4AF37]/50 flex items-center justify-center mb-5 bg-[#25040B]/90 shadow-lg shadow-[#D4AF37]/5">
           <span className="font-cinzel text-xs text-[#F7E2B5] tracking-widest font-bold whitespace-nowrap select-none">
-            A & M
+            {couple.monogram}
           </span>
         </div>
 
@@ -23,9 +23,9 @@ export const Footer: React.FC = () => {
           {footer.title}
         </h3>
 
-        {/* Tamil Blessing */}
-        <p className="font-tamil text-sm text-[#F0D59E] mb-2 font-medium tracking-wide">
-          வாழ்க வளமுடன் • அன்பும் அருளும் நிறையட்டும்
+        {/* Traditional Blessing */}
+        <p className="font-hindi text-base text-[#F0D59E] mb-2 font-medium tracking-wide">
+          ॥ श्री सिद्धनाथ प्रसन्न ॥ • ॥ शुभमस्तु ॥
         </p>
 
         {/* Date */}
@@ -34,25 +34,26 @@ export const Footer: React.FC = () => {
         </p>
 
         {/* Divider */}
-        <div className="flex items-center justify-center gap-3 w-36 mx-auto mb-6 opacity-60">
+        <div className="flex items-center justify-center gap-3 w-36 mx-auto mb-8 opacity-60">
           <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]" />
           <Heart className="w-3.5 h-3.5 text-[#D4AF37] fill-current" />
           <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </div>
 
-        {/* Credits */}
-        <div className="text-xs text-[#E8D1A7]/60 flex items-center justify-center gap-1.5 font-garamond tracking-wide">
-          <span>{footer.creditText}</span>
-          {footer.creditLink && (
-            <a
-              href={footer.creditLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#F7E2B5] hover:text-[#FFFDF9] underline transition-colors"
-            >
-              Atelier
-            </a>
-          )}
+        {/* Personal Developer Signature: Made with love by Swaraj ❤️ */}
+        <div className="text-sm sm:text-base text-[#F7E2B5] flex items-center justify-center gap-1.5 font-cormorant tracking-wide">
+          <span>Made with love by</span>
+          <a
+            href={weddingConfig.signature.authorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#FFFDF9] underline decoration-[#D4AF37]/60 hover:decoration-[#D4AF37] hover:text-[#D4AF37] transition-colors"
+          >
+            {weddingConfig.signature.authorName}
+          </a>
+          <span className="inline-block animate-pulse text-red-400 select-none">
+            ❤️
+          </span>
         </div>
       </div>
     </footer>

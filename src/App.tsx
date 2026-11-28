@@ -5,12 +5,10 @@ import { HeroSection } from './components/HeroSection';
 import { CoupleSection } from './components/CoupleSection';
 import { CountdownSection } from './components/CountdownSection';
 import { TimelineSection } from './components/TimelineSection';
-import { GallerySection } from './components/GallerySection';
 import { WishesSection } from './components/WishesSection';
-import { RSVPSection } from './components/RSVPSection';
-import { FamilySection } from './components/FamilySection';
 import { VenueSection } from './components/VenueSection';
 import { ReminderSection } from './components/ReminderSection';
+import { FamilyInvitationSection } from './components/FamilyInvitationSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/ui/CustomCursor';
 
@@ -22,7 +20,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[url('/images/backgroundimage.png')] bg-cover bg-cente text-[#FFFDF9] selection:bg-[#D4AF37]/35 selection:text-[#FFF8E7] relative overflow-x-hidden">
+    <div className="min-h-screen bg-[url('/assets/images/backgroundimage.png')] bg-cover bg-center text-[#FFFDF9] selection:bg-[#D4AF37]/35 selection:text-[#FFF8E7] relative overflow-x-hidden">
       {/* Fixed Full-Site Crimson Royal Background Texture */}
       <div 
         className="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-95"
@@ -42,38 +40,32 @@ export function App() {
 
       {/* 3. Main Wedding Invitation Content */}
       <main className="relative z-10">
-        {/* Hero Section with Ganesha, Sanskrit Shloka & Couple Names */}
+        {/* Hero Section with Ganesha, Sanskrit Shloka & Couple Names & Approved Portrait */}
         <HeroSection />
 
-        {/* Couple Profiles & Ancestral Blessings */}
+        {/* Couple Profiles & Family Introductions */}
         <CoupleSection />
 
         {/* Real-time Live Countdown */}
         <CountdownSection />
 
-        {/* Auspicious Ceremony Events Timeline (Cinematic Ritual Chapters) */}
+        {/* Auspicious Ceremony Event Timeline: शुभविवाह (Wedding Ceremony) */}
         <TimelineSection />
 
-        {/* Editorial Photo Gallery with Lightbox Viewer */}
-        <GallerySection />
-
-        {/* Sweet Notes (Wishes Carousel) */}
+        {/* Sweet Notes / Traditional Blessings */}
         <WishesSection />
 
-        {/* Interactive RSVP Section */}
-        <RSVPSection />
-
-        {/* Family, Best Compliments & Little Flowers */}
-        <FamilySection />
-
-        {/* Wedding Venues & Google Maps */}
+        {/* Wedding Venue & Google Maps Navigation */}
         <VenueSection />
 
         {/* Save The Date / Google Calendar Reminder */}
         <ReminderSection />
+
+        {/* Final Family Invitation & WhatsApp Direct Share */}
+        <FamilyInvitationSection />
       </main>
 
-      {/* 4. Closing Footer */}
+      {/* 4. Closing Footer with Monogram & Personal Developer Signature */}
       <Footer />
     </div>
   );

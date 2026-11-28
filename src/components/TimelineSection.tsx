@@ -19,18 +19,18 @@ export const TimelineSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-16 sm:mb-24"
+          className="text-center mb-16 sm:mb-20"
         >
           <span className="font-arizonia text-3xl sm:text-4xl text-[#F7E2B5] block mb-2">
-            Sacred Rituals & Celebrations
+            Auspicious Wedding Ceremony
           </span>
 
-          <h2 className="font-cinzel text-3xl sm:text-5xl text-[#FFFDF9] font-semibold tracking-wide uppercase drop-shadow-md">
-            Auspicious Ceremonies
+          <h2 className="font-hindi text-3xl sm:text-5xl text-[#FFFDF9] font-bold tracking-wide uppercase drop-shadow-md">
+            कार्यक्रम
           </h2>
 
-          <p className="font-tamil text-sm sm:text-base text-[#D4AF37] mt-3 tracking-widest font-medium">
-            சுப முகூர்த்த நிகழ்வுகள்
+          <p className="font-cinzel text-sm sm:text-base text-[#D4AF37] mt-3 tracking-widest font-medium">
+            WEDDING CEREMONY • शुभविवाह
           </p>
 
           <div className="flex items-center justify-center gap-3 w-36 mx-auto mt-5 opacity-70">
@@ -40,8 +40,8 @@ export const TimelineSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Cinematic Chapters Sequence (Data-Driven by weddingConfig.events) */}
-        <div className="space-y-12 sm:space-y-16 lg:space-y-24">
+        {/* Single Wedding Ceremony Card */}
+        <div className="max-w-4xl mx-auto">
           {events.map((event, index) => (
             <EventCard key={event.id} event={event} index={index} />
           ))}

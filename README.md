@@ -1,27 +1,54 @@
-# Royal Indian Wedding Invitation Web Application & Reusable Template
+# Disha & Shravan — A Royal Beginning
 
-A digital wedding invitation template built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Framer Motion** .
+Some projects are more than just code. This one is especially close to my heart.
 
----
-
-## ✨ Features
-
-- **Royal Envelope Opening Experience**: Tap to open the invitation with smooth wax-seal unsealing animation, audio trigger, and seamless page reveal.
-- **Floating Audio Controller**: Background Mangalam Shlok playback with soundwave indicator, mute toggle, and browser autoplay compliance.
-- **Ganesha & Sanskrit Invocation**: Lord Ganesha golden emblem, Devanagari Sanskrit shloka (*वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ*), and ancestral blessings.
-- **Editorial Typography**: Regal typography hierarchy pairing *Cinzel Decorative*, *Cormorant Garamond*, *Arizonia*, and *EB Garamond*.
-- **Real-Time Live Countdown**: Days, hours, minutes, and seconds live timer synced to the wedding date.
-- **Auspicious Ceremony Timeline**: Configurable itinerary cards for Engagement, Baan-Chaak, Ghurchadi, Baarat, and Wedding with direct Google Maps directions.
-- **Sweet Notes (Guest Wishes Carousel)**: Interactive carousel with auto-advance and pause-on-hover.
-- **Interactive RSVP Section**: Responsive form with guest name, WhatsApp number, attendance choice ("Joyfully Attending" / "Regretfully Declining"), validation, and celebration confetti.
-- **Family & Compliments**: With Regards, With Best Compliments, Little Flowers (kids), Our Concerns, and direct call/WhatsApp coordinator contacts.
-- **Venue & Calendar Integration**: Venue locations with Google Maps navigation and dynamic "Send Me a Reminder" Google Calendar sync.
-- **100% Config-Driven Template**: Reusable for any wedding by simply updating `src/config/wedding.ts`.
-- **Zero Hotlinks**: All media assets, audio, video, and imagery are organized locally in `public/assets/`.
+I customized this royal digital wedding invitation for my sister Disha and Shravan, bringing together our traditions, family blessings and the happiness of their beautiful new beginning.
 
 ---
 
-## 🚀 Quick Start
+## 🌸 Auspicious Wedding Information
+
+- **Couple:** Disha & Shravan (चि. सौ. कां. दिशा आणि चि. श्रवण)
+- **Blessing:** ॥ श्री सिद्धनाथ प्रसन्न ॥
+- **Invitation:** सप्रेम विवाह निमंत्रण
+- **Ceremony:** शुभविवाह (Wedding Ceremony)
+- **Date:** Saturday, 19 December 2026 (मार्गशीर्ष शु. १०, शके १९४८)
+- **Auspicious Muhurat:** 12:40 PM IST (दुपारी १२:४० वा.)
+- **Venue:** Lemon Tree Hotel, Vasai
+  - *Address:* Fountain City Waterpark, 92/B, NH-48, Sasunavghar, Taluka Vasai, District Palghar, Mumbai–Ahmedabad Highway, Maharashtra – 401208, India.
+  - *Coordinates / Google Maps:* `19.3122856, 72.8978805`
+- **Live Wedding Invitation:** [https://disha-shravan-royal-wedding.vercel.app/](https://disha-shravan-royal-wedding.vercel.app/)
+
+---
+
+## ✨ Features & Visual Experience
+
+- **Royal Envelope Opening Experience:** Tap to open the invitation with smooth wax-seal unsealing animation, audio trigger, and seamless page reveal.
+- **Floating Audio Controller:** Traditional Nadaswaram Mangalam background music with animated soundwave indicator, mute toggle, and browser interaction compliance.
+- **Ganesha & Sanskrit Invocation:** Divine Lord Ganesha emblem, Devanagari Sanskrit shloka (*वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ*), and family blessings.
+- **Approved Illustrated Couple Portrait:** Cartoon-style illustrated portrait of Disha & Shravan in traditional mustard saree and lavender kurta, framed in an ornate golden border with zoom-settle reveal animation.
+- **Editorial Typography:** Regal typography pairing *Cinzel Decorative*, *Cormorant Garamond*, *Arizonia*, *EB Garamond*, *Noto Serif Devanagari*, and *Mukta*.
+- **Real-Time Live Countdown:** Accurate live timer synced to the exact wedding timestamp (`2026-12-19T12:40:00+05:30`), featuring layout jitter prevention, focus resynchronization, and a celebratory arrival state.
+- **Ceremony Timeline:** Dedicated card for the sacred wedding ceremony (शुभविवाह) with auspicious Muhurat, traditional calendar date, venue details, and instant Google Maps navigation.
+- **Venue & Google Maps Integration:** High-precision destination routing to Lemon Tree Hotel, Vasai (`19.3122856, 72.8978805`), responsive interactive map preview, and one-click address copy.
+- **Google Calendar Sync:** One-tap "Add to Calendar" reminder configured for 19 December 2026 at 12:40 PM IST with timezone precision (`Asia/Kolkata`).
+- **Direct WhatsApp Sharing:** Pre-formatted, gracefully encoded WhatsApp invitation message with direct link sharing for relatives and guests.
+- **Mobile-First Responsive Design:** Rigorously optimized for seamless viewing across smartphones, tablets, and desktop browsers.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework:** React 19 + TypeScript
+- **Bundler:** Vite 8
+- **Styling:** Tailwind CSS 3
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Hosting:** Vercel
+
+---
+
+## 🚀 Local Development
 
 ### 1. Install Dependencies
 ```bash
@@ -32,7 +59,7 @@ npm install
 ```bash
 npm run dev
 ```
-Visit `http://localhost:5173/` in your browser.
+Open `http://localhost:5173/` (or the indicated local port) in your browser.
 
 ### 3. Build for Production
 ```bash
@@ -42,98 +69,13 @@ Production assets are generated in `dist/`.
 
 ---
 
-## 🎨 How to Customize for a New Wedding
+## 📜 Attribution & License
 
-To create a new wedding invitation, you **only** need to edit `src/config/wedding.ts`:
-
-```typescript
-export const weddingConfig: WeddingConfig = {
-  meta: {
-    title: "Groom Weds Bride - Wedding Invitation",
-    description: "...",
-  },
-  couple: {
-    groom: {
-      name: "Groom Name",
-      fullName: "Dr. Groom Name",
-      parents: { father: "...", mother: "..." }
-    },
-    bride: {
-      name: "Bride Name",
-      fullName: "Dr. Bride Name",
-      parents: { father: "...", mother: "..." }
-    },
-    title: "Groom Weds Bride",
-    subtitle: "The Celebration",
-    heroImage: "/assets/images/hero-couple.jpg",
-    portraitImage: "/assets/images/couple-portrait.jpg"
-  },
-  dates: {
-    wedding: "2026-06-29T19:00:00+05:30",
-    displayWeddingDate: "June 29, 2026",
-    displayShortDate: "29-06-2026"
-  },
-  events: [
-    // Add or remove ceremony events here
-  ],
-  wishes: [
-    // Guest notes & wishes
-  ],
-  family: {
-    withRegards: [...],
-    withBestCompliments: [...],
-    littleFlowers: [...],
-    ourConcerns: [...]
-  }
-};
-```
+- **Original Template:** Based on the open-source [marriage-invitation](https://github.com/Atelier-Creation/marriage-invitation) template by Atelier-Creation, licensed under the MIT License.
+- **Customization & Personalization:** Customization for Disha & Shravan's wedding, Marathi–English integration, single-ceremony adaptation, calendar integration, Google Maps destination routing, and personal styling by Swaraj Ingale.
+- **Couple Illustration & Personal Media:** The custom cartoon-style portrait of Disha and Shravan and family names are personal and intended solely for Disha and Shravan's wedding invitation.
+- **Audio:** Traditional Mangalam Shlok / Nadaswaram Mangalam audio included in the template is used for cultural and celebratory wedding invitation purposes.
 
 ---
 
-## 📁 Project Structure
-
-```
-marriageinvitation-templet/
-├── public/
-│   └── assets/
-│       ├── audio/              # Background music (mangalam-shlok.mp3)
-│       ├── video/              # Envelope opening video (envelope-open.mp4)
-│       ├── images/             # Couple photos, event photos, envelope poster
-│       ├── decorations/        # Lord Ganesha emblem, texture overlays
-│       └── icons/              # Favicon
-├── src/
-│   ├── components/
-│   │   ├── OpeningCover.tsx    # Tap to open envelope overlay
-│   │   ├── AudioController.tsx # Floating music toggle button
-│   │   ├── HeroSection.tsx     # Ganesha, Sanskrit shloka, couple title
-│   │   ├── CoupleSection.tsx   # Blessings, Groom & Bride profiles
-│   │   ├── CountdownSection.tsx# Live countdown timer
-│   │   ├── TimelineSection.tsx # Auspicious ceremony timeline
-│   │   ├── EventCard.tsx       # Reusable event card with directions
-│   │   ├── WishesSection.tsx   # Sweet Notes testimonial carousel
-│   │   ├── RSVPSection.tsx     # Interactive RSVP form
-│   │   ├── FamilySection.tsx   # With Regards, Compliments, Contacts
-│   │   ├── VenueSection.tsx    # Venue cards & Google Maps
-│   │   ├── ReminderSection.tsx # Google Calendar reminder generator
-│   │   └── Footer.tsx          # Closing monogram and credits
-│   ├── config/
-│   │   └── wedding.ts          # Centralized configuration data
-│   ├── hooks/
-│   │   └── useCountdown.ts     # Live countdown hook
-│   ├── lib/
-│   │   ├── calendar.ts         # Google Calendar URL generator
-│   │   └── rsvp.ts             # RSVP submission abstraction
-│   ├── styles/
-│   │   └── index.css           # Design tokens, fonts, and gold styling
-│   ├── types/
-│   │   └── wedding.ts          # TypeScript interfaces
-│   ├── App.tsx                 # Main application layout
-│   └── main.tsx                # Application root
-├── tailwind.config.js          # Tailwind theme & color tokens
-└── vite.config.ts              # Vite configuration
-```
-
----
-
-## 📄 License
-MIT License. Free to reuse for any digital wedding invitation.
+**Made with love by Swaraj Ingale, for my sister's special day. ❤️**

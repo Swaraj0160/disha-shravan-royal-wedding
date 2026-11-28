@@ -2,7 +2,7 @@ export interface CalendarEventParams {
   title: string;
   description: string;
   location: string;
-  startDate: string; // Format: "YYYYMMDDTHHmmss" (UTC or Local)
+  startDate: string; // Format: "YYYYMMDDTHHmmss"
   endDate: string;   // Format: "YYYYMMDDTHHmmss"
 }
 
@@ -13,6 +13,7 @@ export function generateGoogleCalendarUrl(event: CalendarEventParams): string {
     dates: `${event.startDate}/${event.endDate}`,
     details: event.description,
     location: event.location,
+    ctz: "Asia/Kolkata",
     sf: "true",
     output: "xml"
   });

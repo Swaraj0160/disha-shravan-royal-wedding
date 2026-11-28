@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Volume2, Sparkles } from 'lucide-react';
+import { Volume2, Sparkles } from 'lucide-react';
 import { weddingConfig } from '../config/wedding';
 import { FloatingPetals } from './ui/FloatingPetals';
 
@@ -99,22 +99,22 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({ isOpen, onOpen }) =>
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#D4AF37]/80 bg-[#120E0B]/85 backdrop-blur-md flex items-center justify-center shadow-2xl relative mb-2">
                   <div className="flex items-center justify-center gap-1.5 whitespace-nowrap leading-none select-none">
                     <span className="font-cinzel text-md sm:text-xl text-[#F5E6C8] font-bold">
-                      A
+                      D
                     </span>
                     <span className="font-arizonia text-lg sm:text-2xl text-[#D4AF37] -translate-y-0.5">
-                      &
+                      &amp;
                     </span>
                     <span className="font-cinzel text-md sm:text-xl text-[#F5E6C8] font-bold">
-                      M
+                      S
                     </span>
                   </div>
                   <div className="absolute inset-1 rounded-full border border-[#C2A773]/35 pointer-events-none" />
                 </div>
 
                 {/* Subtitle Badge */}
-                <div className="px-4 py-1 rounded-full bg-black/65 backdrop-blur-md border border-[#C2A773]/40 shadow-lg">
-                  <span className="font-cormorant italic text-xs sm:text-sm text-[#F5E6C8] tracking-[0.25em] uppercase font-medium whitespace-nowrap">
-                    Auspicious Wedding Invitation
+                <div className="px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#C2A773]/40 shadow-lg">
+                  <span className="font-hindi text-xs sm:text-sm text-[#F5E6C8] tracking-widest font-semibold whitespace-nowrap">
+                    {weddingConfig.openingCover.invitationHeading || 'सप्रेम विवाह निमंत्रण'}
                   </span>
                 </div>
               </motion.div>

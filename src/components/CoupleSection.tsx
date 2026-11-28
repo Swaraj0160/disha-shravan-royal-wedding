@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from '../config/wedding';
-import { CinematicFrame } from './ui/CinematicFrame';
 
 export const CoupleSection: React.FC = () => {
   const { invocation, couple } = weddingConfig;
@@ -12,7 +11,7 @@ export const CoupleSection: React.FC = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#D4AF37]/8 blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-5xl mx-auto">
-        {/* Heavenly Ancestral Blessings Block */}
+        {/* Family Blessings Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -21,28 +20,13 @@ export const CoupleSection: React.FC = () => {
           className="text-center mb-16 sm:mb-20"
         >
           <span className="font-arizonia text-3xl sm:text-4xl text-[#F7E2B5] block mb-2">
-            {invocation.blessings.intro}
+            {couple.subtitle}
           </span>
-          <span className="font-tamil text-sm text-[#D4AF37] tracking-widest uppercase block mb-4 font-semibold">
-            பெரியோர்களின் ஆசியுடன்
+          <span className="font-hindi text-base sm:text-lg text-[#D4AF37] tracking-widest uppercase block mb-4 font-semibold">
+            {couple.invitationHeading}
           </span>
 
-          <div className="space-y-2 my-4">
-            {invocation.blessings.elders.map((elder, idx) => (
-              <motion.p
-                key={idx}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + idx * 0.15, duration: 0.8 }}
-                className="font-cormorant text-xl sm:text-2xl md:text-3xl text-[#FFFDF9] font-semibold tracking-wide drop-shadow-sm"
-              >
-                {elder}
-              </motion.p>
-            ))}
-          </div>
-
-          <p className="font-cormorant italic text-base sm:text-lg md:text-xl text-[#F0DCBA] mt-4 max-w-xl mx-auto leading-relaxed">
+          <p className="font-cormorant italic text-lg sm:text-xl md:text-2xl text-[#FFFDF9] mt-4 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
             {invocation.blessings.invitationNote}
           </p>
 
@@ -54,89 +38,96 @@ export const CoupleSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Groom & Bride Editorial Profile Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-11 gap-6 sm:gap-8 items-center max-w-4xl mx-auto">
-          {/* Groom Card */}
+        {/* Bride & Groom Editorial Profile Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-11 gap-6 sm:gap-8 items-stretch max-w-4xl mx-auto">
+          {/* Bride Card (वधू) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card flex flex-col justify-between"
           >
-            <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-mono">
-              The Groom • மணமகன்
-            </span>
-            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#FFFDF9] font-semibold">
-              {couple.groom.fullName}
-            </h3>
-            <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
-            <p className="font-garamond text-base sm:text-lg text-[#F5DEB3] font-medium leading-relaxed">
-              Son of
-              <br />
-              <span className="font-semibold text-[#FFFDF9]">
-                {couple.groom.parents.mother} & {couple.groom.parents.father}
+            <div>
+              <span className="text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-hindi">
+                वधू • The Bride
               </span>
-            </p>
+              <h3 className="font-hindi text-2xl sm:text-3xl text-[#FFFDF9] font-bold mb-1">
+                {couple.bride.traditionalName}
+              </h3>
+              <p className="font-cinzel text-lg text-[#F7E2B5] tracking-wider mb-2">
+                {couple.bride.name}
+              </p>
+              <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
+              <div className="space-y-2 mt-4">
+                <p className="font-hindi text-base sm:text-lg text-[#F5DEB3] leading-relaxed">
+                  {couple.bride.lineage}
+                </p>
+                <p className="font-hindi text-sm sm:text-base text-[#EAD2B2] leading-relaxed">
+                  {couple.bride.grandlineage}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-5 mt-5 border-t border-[#D4AF37]/25 space-y-1">
+              <p className="font-cormorant italic text-xs sm:text-sm text-[#E0CFBD]">
+                {couple.bride.englishLineage}
+              </p>
+              <p className="font-cormorant italic text-xs text-[#C8B6A2]">
+                {couple.bride.englishGrandlineage}
+              </p>
+            </div>
           </motion.div>
 
-          {/* "With" Calligraphic Connector */}
+          {/* "With • आणि" Calligraphic Connector */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="md:col-span-1 flex items-center justify-center py-2"
+            className="md:col-span-1 flex flex-col items-center justify-center py-2"
           >
             <span className="font-arizonia text-3xl sm:text-4xl text-[#D4AF37]">
-              With
+              &amp;
+            </span>
+            <span className="font-hindi text-xs text-[#E5C583] tracking-widest mt-0.5">
+              आणि
             </span>
           </motion.div>
 
-          {/* Bride Card */}
+          {/* Groom Card (वर) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card flex flex-col justify-between"
           >
-            <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-mono">
-              The Bride • மணமகள்
-            </span>
-            <h3 className="font-cinzel text-2xl sm:text-3xl text-[#FFFDF9] font-semibold">
-              {couple.bride.fullName}
-            </h3>
-            <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
-            <p className="font-garamond text-base sm:text-lg text-[#F5DEB3] font-medium leading-relaxed">
-              Daughter of
-              <br />
-              <span className="font-semibold text-[#FFFDF9]">
-                {couple.bride.parents.mother} & {couple.bride.parents.father}
+            <div>
+              <span className="text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-hindi">
+                वर • The Groom
               </span>
-            </p>
+              <h3 className="font-hindi text-2xl sm:text-3xl text-[#FFFDF9] font-bold mb-1">
+                {couple.groom.traditionalName}
+              </h3>
+              <p className="font-cinzel text-lg text-[#F7E2B5] tracking-wider mb-2">
+                {couple.groom.name}
+              </p>
+              <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
+              <div className="space-y-2 mt-4">
+                <p className="font-hindi text-base sm:text-lg text-[#F5DEB3] leading-relaxed">
+                  {couple.groom.lineage}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-5 mt-5 border-t border-[#D4AF37]/25">
+              <p className="font-cormorant italic text-xs sm:text-sm text-[#E0CFBD]">
+                {couple.groom.englishLineage}
+              </p>
+            </div>
           </motion.div>
         </div>
-
-        {/* Secondary Editorial Portrait Showcase */}
-        {couple.portraitImage && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.9 }}
-            className="mt-16 sm:mt-20 max-w-lg mx-auto"
-          >
-            <CinematicFrame aspectRatio="aspect-[4/3]">
-              <img
-                src={couple.portraitImage}
-                alt={`${couple.groom.name} & ${couple.bride.name}`}
-                className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-1000 ease-out"
-                loading="lazy"
-              />
-            </CinematicFrame>
-          </motion.div>
-        )}
       </div>
     </section>
   );

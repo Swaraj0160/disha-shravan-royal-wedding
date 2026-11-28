@@ -1,33 +1,45 @@
 export interface CouplePerson {
   title?: string;
   name: string;
+  marathiName?: string;
   fullName: string;
+  traditionalName?: string;
   role: 'Groom' | 'Bride';
+  marathiRole?: string;
   parents: {
     father: string;
     mother: string;
   };
+  lineage?: string;
+  grandlineage?: string;
+  englishLineage?: string;
+  englishGrandlineage?: string;
   photo?: string;
 }
 
 export interface WeddingDates {
-  wedding: string; // ISO 8601 string, e.g. "2026-06-29T19:00:00+05:30"
+  wedding: string; // ISO 8601 string: "2026-12-19T12:40:00+05:30"
   engagement?: string;
-  timezone?: string;
-  displayWeddingDate: string; // "June 29, 2026"
-  displayShortDate: string; // "29-06-2026"
+  timezone: string;
+  displayWeddingDate: string; // "Saturday, 19 December 2026"
+  displayShortDate: string; // "19-12-2026"
+  muhurat: string; // "12:40 PM IST"
+  marathiMuhurat: string; // "दुपारी १२:४० वा."
+  traditionalDate: string; // "मार्गशीर्ष शु. १०, शके १९४८"
 }
 
 export interface InvocationConfig {
+  divineBlessing: string; // "॥ श्री सिद्धनाथ प्रसन्न ॥"
+  invitationHeading: string; // "सप्रेम विवाह निमंत्रण"
   ganeshaMantra: {
     sanskrit: string;
     englishTransliteration?: string;
     meaning?: string;
   };
   blessings: {
-    intro: string; // "With the heavenly Blessings of"
-    elders: string[]; // ["Late Smt. Shanti Devi & Late Shri Murari Lal", "Late Smt. Dayavati & Late Shri Kanti Chand"]
-    invitationNote: string; // "we cordially invite you to attend the Wedding Ceremony of"
+    intro: string;
+    elders?: string[];
+    invitationNote: string;
   };
 }
 
@@ -48,10 +60,15 @@ export interface WeddingEvent {
 
 export interface VenueDetail {
   id: string;
-  type: string; // "Engagement Venue" | "Wedding Venue"
+  type: string;
   name: string;
   address: string;
   mapsUrl: string;
+  viewMapUrl?: string;
+  coordinates?: {
+    lat: number;
+    lng: number;
+  };
 }
 
 export interface GuestWish {
@@ -61,17 +78,14 @@ export interface GuestWish {
   date?: string;
 }
 
-export interface FamilyMemberGroup {
-  title: string; // "With Regards" | "With Best Compliments" | "Little Flowers" | "Our Concerns"
-  items: string[];
-}
-
-export interface RSVPCoordinator {
-  name: string;
-  phone: string;
-  displayPhone: string;
-  whatsappUrl: string;
-  callUrl: string;
+export interface FamilyInvitationConfig {
+  headline: string;
+  subtext: string;
+  subtext2: string;
+  marathiNote: string;
+  closingHeading: string;
+  inviters: string[];
+  traditionalClosing: string;
 }
 
 export interface WeddingConfig {
@@ -85,6 +99,8 @@ export interface WeddingConfig {
     video: string;
     poster: string;
     tapHint: string;
+    monogram?: string;
+    invitationHeading?: string;
   };
   audio: {
     src: string;
@@ -92,28 +108,22 @@ export interface WeddingConfig {
     loop: boolean;
   };
   couple: {
-    groom: CouplePerson;
-    bride: CouplePerson;
-    title: string; // "Shresth Weds Manya"
-    subtitle: string; // "The Celebration"
+    title: string;
+    subtitle: string;
+    monogram: string;
+    traditionalTitle: string;
+    divineBlessing: string;
+    invitationHeading: string;
     heroImage: string;
     portraitImage: string;
+    bride: CouplePerson;
+    groom: CouplePerson;
   };
   dates: WeddingDates;
   invocation: InvocationConfig;
   events: WeddingEvent[];
   venues: VenueDetail[];
   wishes: GuestWish[];
-  family: {
-    withRegards: string[];
-    withBestCompliments: string[];
-    littleFlowers: string[];
-    ourConcerns: string[];
-  };
-  rsvp: {
-    enabled: boolean;
-    coordinators: RSVPCoordinator[];
-  };
   reminder: {
     title: string;
     subtitle: string;
@@ -122,9 +132,19 @@ export interface WeddingConfig {
       title: string;
       description: string;
       location: string;
-      startDate: string; // "20260629T190000"
-      endDate: string; // "20260630T020000"
+      startDate: string;
+      endDate: string;
     };
+  };
+  familyInvitation: FamilyInvitationConfig;
+  whatsappShare: {
+    text: string;
+    shareUrl: string;
+  };
+  signature: {
+    text: string;
+    authorName: string;
+    authorUrl: string;
   };
   footer: {
     title: string;

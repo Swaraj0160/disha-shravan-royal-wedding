@@ -5,7 +5,7 @@ import { weddingConfig } from '../config/wedding';
 import { generateGoogleCalendarUrl } from '../lib/calendar';
 
 export const ReminderSection: React.FC = () => {
-  const { reminder } = weddingConfig;
+  const { reminder, dates } = weddingConfig;
   const calendarUrl = generateGoogleCalendarUrl(reminder.calendarEvent);
 
   return (
@@ -27,9 +27,13 @@ export const ReminderSection: React.FC = () => {
             Save The Date
           </span>
 
-          <h2 className="font-cinzel text-2xl sm:text-4xl text-[#FFFDF9] font-semibold tracking-wide uppercase mb-4">
+          <h2 className="font-cinzel text-2xl sm:text-4xl text-[#FFFDF9] font-semibold tracking-wide uppercase mb-3">
             {reminder.title}
           </h2>
+
+          <p className="font-cormorant text-base sm:text-lg text-[#F7E2B5] mb-2 font-medium">
+            {dates.displayWeddingDate} • {dates.muhurat}
+          </p>
 
           <p className="font-garamond italic text-base sm:text-lg text-[#F5E6CC] mb-8 max-w-lg mx-auto leading-relaxed">
             {reminder.subtitle}
@@ -44,7 +48,7 @@ export const ReminderSection: React.FC = () => {
               className="inline-flex items-center gap-3 px-9 py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C365] to-[#B38D28] hover:from-[#E5C365] hover:to-[#D4AF37] text-[#1E0308] text-sm sm:text-base font-bold uppercase tracking-widest transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 group"
             >
               <Calendar className="w-5 h-5 text-[#1E0308] group-hover:scale-110 transition-transform" />
-              <span>Add to Google Calendar</span>
+              <span>Add to Calendar</span>
             </a>
           </div>
 
