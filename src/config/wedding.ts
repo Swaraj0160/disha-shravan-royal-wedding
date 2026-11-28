@@ -96,12 +96,12 @@ export const weddingConfig: WeddingConfig = {
       marathiRole: "वर",
 
       parents: {
-        father: "कै. सुबोध विष्णुपंत दळवी",
-        mother: ""
+        father: "श्री. सुबोध विष्णुपंत दळवी",
+        mother: "सौ. श्वेता"
       },
 
-      lineage: "कै. सुबोध विष्णुपंत दळवी यांचे द्वितीय चिरंजीव",
-      englishLineage: "Second son of the late Subodh Vishnupant Dalvi."
+      lineage: "सौ. श्वेता व श्री. सुबोध विष्णुपंत दळवी यांचे द्वितीय चिरंजीव",
+      englishLineage: "Second son of Mrs. Shweta and Mr. Subodh Vishnupant Dalvi."
     }
   },
 
