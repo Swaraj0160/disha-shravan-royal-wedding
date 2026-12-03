@@ -57,7 +57,7 @@ export const CountdownSection: React.FC = () => {
               ॥ शुभविवाह संपन्न ॥
             </h3>
             <p className="font-cormorant text-lg sm:text-xl text-[#FFFDF9] leading-relaxed mb-4">
-              The auspicious Muhurat has arrived! Disha &amp; Shravan have embarked on their sacred journey of eternal love and togetherness.
+              The auspicious Muhurat has arrived! {weddingConfig.couple.title} have embarked on their sacred journey of eternal love and togetherness.
             </p>
             <p className="font-hindi text-sm sm:text-base text-[#EAD2B2]">
               आपण दिलेल्या मनःपूर्वक शुभाशीर्वादाबद्दल हार्दिक धन्यवाद!

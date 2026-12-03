@@ -85,6 +85,7 @@ export interface FamilyInvitationConfig {
   marathiNote: string;
   closingHeading: string;
   inviters: string[];
+  englishInviters?: string[];
   traditionalClosing: string;
 }
 
@@ -108,6 +109,7 @@ export interface WeddingConfig {
     loop: boolean;
   };
   couple: {
+    order?: 'bride-first' | 'groom-first';
     title: string;
     subtitle: string;
     monogram: string;

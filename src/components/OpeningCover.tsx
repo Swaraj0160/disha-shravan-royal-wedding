@@ -15,6 +15,12 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({ isOpen, onOpen }) =>
   const [isCompleted, setIsCompleted] = useState(false);
   const [isZoomingOut, setIsZoomingOut] = useState(false);
 
+  const [leftInitial, rightInitial] = (
+    weddingConfig.openingCover.monogram || weddingConfig.couple.monogram
+  )
+    .split('&')
+    .map((s) => s.trim());
+
   // Prevent background scrolling while opening cover is active
   useEffect(() => {
     if (!isOpen) {
@@ -99,13 +105,13 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({ isOpen, onOpen }) =>
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#D4AF37]/80 bg-[#120E0B]/85 backdrop-blur-md flex items-center justify-center shadow-2xl relative mb-2">
                   <div className="flex items-center justify-center gap-1.5 whitespace-nowrap leading-none select-none">
                     <span className="font-cinzel text-md sm:text-xl text-[#F5E6C8] font-bold">
-                      D
+                      {leftInitial}
                     </span>
                     <span className="font-arizonia text-lg sm:text-2xl text-[#D4AF37] -translate-y-0.5">
                       &amp;
                     </span>
                     <span className="font-cinzel text-md sm:text-xl text-[#F5E6C8] font-bold">
-                      S
+                      {rightInitial}
                     </span>
                   </div>
                   <div className="absolute inset-1 rounded-full border border-[#C2A773]/35 pointer-events-none" />

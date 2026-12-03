@@ -6,6 +6,9 @@ import { CinematicFrame } from './ui/CinematicFrame';
 
 export const HeroSection: React.FC = () => {
   const { couple, invocation, dates } = weddingConfig;
+  const isGroomFirst = couple.order === 'groom-first';
+  const firstPerson = isGroomFirst ? couple.groom : couple.bride;
+  const secondPerson = isGroomFirst ? couple.bride : couple.groom;
 
   return (
     <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-10 pb-20 md:pt-16 md:pb-28 px-4 overflow-hidden bg-transparent">
@@ -99,14 +102,14 @@ export const HeroSection: React.FC = () => {
             Together with our families
           </motion.span>
 
-          {/* Bride Name: Disha */}
+          {/* First Couple Name */}
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.95, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="font-cinzel text-4xl sm:text-5xl md:text-6xl text-[#FFFDF9] font-normal tracking-wide uppercase leading-tight drop-shadow-md"
           >
-            {couple.bride.name}
+            {firstPerson.name}
           </motion.h1>
 
           {/* Amper & Calligraphic Connection */}
@@ -121,14 +124,14 @@ export const HeroSection: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* Groom Name: Shravan */}
+          {/* Second Couple Name */}
           <motion.h2
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.25, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="font-cinzel text-4xl sm:text-5xl md:text-6xl text-[#FFFDF9] font-normal tracking-wide uppercase leading-tight drop-shadow-md"
           >
-            {couple.groom.name}
+            {secondPerson.name}
           </motion.h2>
 
           {/* Traditional Devanagari Identity */}
@@ -188,7 +191,7 @@ export const HeroSection: React.FC = () => {
                 <source srcSet="/assets/images/couple-portrait.webp" type="image/webp" />
                 <img
                   src={couple.heroImage}
-                  alt={`${couple.bride.name} & ${couple.groom.name}`}
+                  alt={`${firstPerson.name} & ${secondPerson.name}`}
                   className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-1000 ease-out select-none"
                   loading="eager"
                 />

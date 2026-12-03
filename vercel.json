@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/dalvi",
+      "destination": "/dalvi/index.html"
+    },
+    {
+      "source": "/dalvi/",
+      "destination": "/dalvi/index.html"
+    }
+  ]
+}

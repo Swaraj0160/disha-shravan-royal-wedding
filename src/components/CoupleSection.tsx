@@ -1,9 +1,57 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from '../config/wedding';
+import type { CouplePerson } from '../types/wedding';
 
 export const CoupleSection: React.FC = () => {
   const { invocation, couple } = weddingConfig;
+  const isGroomFirst = couple.order === 'groom-first';
+  const firstPerson = isGroomFirst ? couple.groom : couple.bride;
+  const secondPerson = isGroomFirst ? couple.bride : couple.groom;
+
+  const renderPersonCard = (person: CouplePerson, slideX: number) => (
+    <motion.div
+      initial={{ opacity: 0, x: slideX }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card flex flex-col justify-between"
+    >
+      <div>
+        <span className="text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-hindi">
+          {person.marathiRole} • The {person.role}
+        </span>
+        <h3 className="font-hindi text-2xl sm:text-3xl text-[#FFFDF9] font-bold mb-1">
+          {person.traditionalName}
+        </h3>
+        <p className="font-cinzel text-lg text-[#F7E2B5] tracking-wider mb-2">
+          {person.name}
+        </p>
+        <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
+        <div className="space-y-2 mt-4">
+          <p className="font-hindi text-base sm:text-lg text-[#F5DEB3] leading-relaxed">
+            {person.lineage}
+          </p>
+          {person.grandlineage && (
+            <p className="font-hindi text-sm sm:text-base text-[#EAD2B2] leading-relaxed">
+              {person.grandlineage}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="pt-5 mt-5 border-t border-[#D4AF37]/25 space-y-1">
+        <p className="font-cormorant italic text-xs sm:text-sm text-[#E0CFBD]">
+          {person.englishLineage}
+        </p>
+        {person.englishGrandlineage && (
+          <p className="font-cormorant italic text-xs text-[#C8B6A2]">
+            {person.englishGrandlineage}
+          </p>
+        )}
+      </div>
+    </motion.div>
+  );
 
   return (
     <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
@@ -38,46 +86,9 @@ export const CoupleSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Bride & Groom Editorial Profile Cards */}
+        {/* Couple Editorial Profile Cards */}
         <div className="grid grid-cols-1 md:grid-cols-11 gap-6 sm:gap-8 items-stretch max-w-4xl mx-auto">
-          {/* Bride Card (वधू) */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card flex flex-col justify-between"
-          >
-            <div>
-              <span className="text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-hindi">
-                वधू • The Bride
-              </span>
-              <h3 className="font-hindi text-2xl sm:text-3xl text-[#FFFDF9] font-bold mb-1">
-                {couple.bride.traditionalName}
-              </h3>
-              <p className="font-cinzel text-lg text-[#F7E2B5] tracking-wider mb-2">
-                {couple.bride.name}
-              </p>
-              <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
-              <div className="space-y-2 mt-4">
-                <p className="font-hindi text-base sm:text-lg text-[#F5DEB3] leading-relaxed">
-                  {couple.bride.lineage}
-                </p>
-                <p className="font-hindi text-sm sm:text-base text-[#EAD2B2] leading-relaxed">
-                  {couple.bride.grandlineage}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-5 mt-5 border-t border-[#D4AF37]/25 space-y-1">
-              <p className="font-cormorant italic text-xs sm:text-sm text-[#E0CFBD]">
-                {couple.bride.englishLineage}
-              </p>
-              <p className="font-cormorant italic text-xs text-[#C8B6A2]">
-                {couple.bride.englishGrandlineage}
-              </p>
-            </div>
-          </motion.div>
+          {renderPersonCard(firstPerson, -30)}
 
           {/* "With • आणि" Calligraphic Connector */}
           <motion.div
@@ -95,38 +106,7 @@ export const CoupleSection: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* Groom Card (वर) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#25040B]/85 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-2xl border border-[#D4AF37]/45 text-center relative wedding-card flex flex-col justify-between"
-          >
-            <div>
-              <span className="text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-semibold block mb-2 font-hindi">
-                वर • The Groom
-              </span>
-              <h3 className="font-hindi text-2xl sm:text-3xl text-[#FFFDF9] font-bold mb-1">
-                {couple.groom.traditionalName}
-              </h3>
-              <p className="font-cinzel text-lg text-[#F7E2B5] tracking-wider mb-2">
-                {couple.groom.name}
-              </p>
-              <div className="w-14 h-[1px] bg-[#D4AF37]/60 mx-auto my-3" />
-              <div className="space-y-2 mt-4">
-                <p className="font-hindi text-base sm:text-lg text-[#F5DEB3] leading-relaxed">
-                  {couple.groom.lineage}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-5 mt-5 border-t border-[#D4AF37]/25">
-              <p className="font-cormorant italic text-xs sm:text-sm text-[#E0CFBD]">
-                {couple.groom.englishLineage}
-              </p>
-            </div>
-          </motion.div>
+          {renderPersonCard(secondPerson, 30)}
         </div>
       </div>
     </section>

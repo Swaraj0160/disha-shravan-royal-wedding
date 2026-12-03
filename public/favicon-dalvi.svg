@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="royalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A0E17"/>
+      <stop offset="70%" stop-color="#25040B"/>
+      <stop offset="100%" stop-color="#150205"/>
+    </radialGradient>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E2B5"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A67C1E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#royalGlow)" stroke="url(#goldGradient)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#D4AF37" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.8"/>
+  <text x="32" y="38" text-anchor="middle" font-family="'Cinzel Decorative', 'Times New Roman', Georgia, serif" font-size="18" font-weight="bold" fill="url(#goldGradient)" letter-spacing="1">S&amp;D</text>
+</svg>

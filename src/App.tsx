@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { weddingConfig } from './config/wedding';
 import { OpeningCover } from './components/OpeningCover';
 import { AudioController } from './components/AudioController';
 import { HeroSection } from './components/HeroSection';
@@ -14,6 +15,10 @@ import { CustomCursor } from './components/ui/CustomCursor';
 
 export function App() {
   const [hasOpened, setHasOpened] = useState(false);
+
+  useEffect(() => {
+    document.title = weddingConfig.meta.title;
+  }, []);
 
   const handleOpenInvitation = () => {
     setHasOpened(true);
